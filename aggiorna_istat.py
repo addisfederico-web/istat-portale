@@ -10,6 +10,7 @@ Parti (si possono eseguire singolarmente: python aggiorna_istat.py comuni popola
   flussi       arrivi e presenze turistiche per comune (annuali per tipo di esercizio e residenza
                dei clienti, mensili), per provincia e paese di provenienza, serie Italia dal 1956
   pendolarismo matrici origine-destinazione degli spostamenti per lavoro e per studio (censimento 2021)
+  imprese      unità locali delle imprese e addetti per comune e attività economica (ASIA, dal 2018)
   turismo      capacità degli esercizi ricettivi per comune (posti letto, esercizi)
 
 Ogni parte scarica solo gli anni che mancano (lo stato è in dati/stato.json); i file
@@ -509,8 +510,55 @@ def _decodifica_ok(b: bytes, enc: str) -> bool:
     except UnicodeDecodeError:
         return False
 
+
+# ------------------------------------------------------------ imprese e addetti (ASIA unità locali)
+ASIA = "183_1163_DF_DICA_ASIAULP_TERRIFDATA_7"
+
+
+def imprese(stato: dict) -> None:
+    """Unità locali delle imprese attive e addetti per comune e attività economica (ATECO a 2 cifre),
+    un file per anno. Misura il tessuto economico e il lavoro sul territorio."""
+    import gzip
+    st = stato.setdefault("imprese", {})
+    ultimo = date.today().year - 1
+    for anno in range(2018, ultimo + 1):
+        out = DATI / "imprese" / f"imprese_{anno}.csv.gz"
+        if out.exists() and str(anno) in st and anno < ultimo - 1:
+            continue
+        t = sdmx(f"{SDMX}/data/{ASIA}/A..LU+LUEMPDAA..TOTAL?startPeriod={anno}&endPeriod={anno}", timeout=1200)
+        if not t:
+            print(f"imprese {anno}: non disponibile")
+            continue
+        rd = csv.reader(io.StringIO(t))
+        h = next(rd, [])
+        try:
+            i_a, i_t, i_n, i_v = (h.index(c) for c in ("REF_AREA", "DATA_TYPE", "ECON_ACTIVITY_NACE_2007", "OBS_VALUE"))
+        except ValueError:
+            print(f"imprese {anno}: intestazione inattesa {h[:10]}")
+            continue
+        acc = defaultdict(dict)
+        for x in rd:
+            if len(x) != len(h) or not re.fullmatch(r"\d{6}", x[i_a]) or x[i_v] == "":
+                continue
+            acc[(x[i_a], x[i_n])][x[i_t]] = x[i_v]
+        if not acc:
+            print(f"imprese {anno}: nessun dato")
+            continue
+        impronta = sha(repr(sorted(acc.items())).encode())
+        if st.get(str(anno), {}).get("sha256") == impronta and out.exists():
+            print(f"imprese {anno}: invariato")
+            continue
+        out.parent.mkdir(parents=True, exist_ok=True)
+        with gzip.GzipFile(out, "wb", mtime=0) as g, io.TextIOWrapper(g, encoding="utf-8", newline="") as f:
+            w = csv.writer(f)
+            w.writerow(["anno", "codice_istat", "ateco", "unita_locali", "addetti"])
+            for (com, ateco), v in sorted(acc.items()):
+                w.writerow([anno, com, "TOTALE" if ateco == "0010" else ateco, v.get("LU", ""), v.get("LUEMPDAA", "")])
+        st[str(anno)] = {"sha256": impronta, "righe": len(acc), "comuni": len({k[0] for k in acc})}
+        print(f"imprese {anno}: {len(acc)} righe, {st[str(anno)]['comuni']} comuni")
+
 PARTI = {"comuni": comuni, "confini": confini, "popolazione": popolazione, "bilancio": bilancio,
-         "abitazioni": abitazioni, "flussi": flussi, "pendolarismo": pendolarismo, "turismo": turismo}
+         "abitazioni": abitazioni, "flussi": flussi, "pendolarismo": pendolarismo, "imprese": imprese, "turismo": turismo}
 
 
 def main() -> int:
