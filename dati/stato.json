@@ -1,0 +1,98 @@
+{
+ "comuni": {
+  "righe": 7896,
+  "sha256": "57eaf945182fc64fa05f80f1a5fb2a84cff55ebde2af6e3947a731776e7809e0",
+  "aggiornato": "2026-12-06"
+ },
+ "confini": {
+  "anno": 2026,
+  "sha256": "b011a590656c3a3ebc297fba80726a376aa843b6f164641cf6a4a990021a81d6",
+  "aggiornato": "2026-12-06"
+ },
+ "popolazione": {
+  "2019": {
+   "sha256": "26596594e189c5f9ac77d18f8fb0eba44f86adff667ad87e18ec030ed4e8b5d8",
+   "comuni": 7954
+  },
+  "2020": {
+   "sha256": "12fbcbff9caadc8435f7554421639a79bb853da0bfa77f7ad3c8c847c90330e5",
+   "comuni": 7914
+  },
+  "2021": {
+   "sha256": "c0f9fe4c8cf25bb0b3bfee6e31947f0238f2256642a3dab262250c4a9f9111cf",
+   "comuni": 7903
+  },
+  "2022": {
+   "sha256": "f170818902a1e653b920f4b8874e81f6ff72b0eebd80dae6e6ec9dd9c8805207",
+   "comuni": 7904
+  },
+  "2023": {
+   "sha256": "b688e6e3147b1d0912e08aae6be10ad9a25efc05cd49377c7885096b117a4f69",
+   "comuni": 7901
+  },
+  "2024": {
+   "sha256": "67ee1f4c9b8ad8db57f671e75d0e78c5fccd7e447c97e22835c4f03ada28a6b0",
+   "comuni": 7900
+  },
+  "2025": {
+   "sha256": "5f549156a3057ca7d4be6dc49cf0e861807ec66e15fda1f9a41fc5aa7271b700",
+   "comuni": 7896
+  },
+  "2026": {
+   "sha256": "910639e5f7b1bb8256637eee824655ba76fb8459670c9559fea1ac0922667eac",
+   "comuni": 7896
+  }
+ },
+ "bilancio": {
+  "2019": {
+   "sha256": "8441755f9f396680d2d7e03bdd2bead2c45779ede3441f3f4289ee91e15fdcef",
+   "comuni": 7914,
+   "completo": true,
+   "ultimo_mese": 12
+  },
+  "2020": {
+   "sha256": "cf6c46dd6d990a921c1e0afe5fc486561f6e84a6bd78bafc4a624a6bfcdf588a",
+   "comuni": 7903,
+   "completo": true,
+   "ultimo_mese": 12
+  },
+  "2021": {
+   "sha256": "1f068b9d52e24ec52368f69281edf25e67227efb6fe330c0ebc1a8f8a6cca6d0",
+   "comuni": 7904,
+   "completo": true,
+   "ultimo_mese": 12
+  },
+  "2022": {
+   "sha256": "e274fe1f054e58e36d7d2123a217fad9d0920c0a9089c9019f1e330a70c53be4",
+   "comuni": 7904,
+   "completo": true,
+   "ultimo_mese": 12
+  },
+  "2023": {
+   "sha256": "ef72938c79f5a150ad8bde0aad7571a3996cda502a5cf090f419762fee97d221",
+   "comuni": 7900,
+   "completo": true,
+   "ultimo_mese": 12
+  },
+  "2024": {
+   "sha256": "eec56606b16958531c7e8241e5b71bfbf26a0e8137dc29ec4b126c9a70609599",
+   "comuni": 7896,
+   "completo": true,
+   "ultimo_mese": 12
+  }
+ },
+ "abitazioni_occupate_non_occupate": {
+  "flusso": "DF_DCSS_ABITAZIONI_TV_1",
+  "righe": 72369,
+  "anni": "2019-2023",
+  "sha256": "dcce23223aa156088e6b18a13aee9b69c41d96288f917b7000d8f6aab2904f3e",
+  "aggiornato": "2026-12-06"
+ },
+ "abitazioni_titolo_godimento": {
+  "flusso": "DF_DCSS_ABITAZIONI_TV_2",
+  "righe": 48218,
+  "anni": "2019-2023",
+  "sha256": "d0072dc1ce0ed9a4ef5245627af0aca3fe1a8a3d94e33542501630dff4e1e408",
+  "aggiornato": "2026-12-06"
+ }
+}
