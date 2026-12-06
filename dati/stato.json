@@ -94,5 +94,26 @@
   "anni": "2019-2023",
   "sha256": "d0072dc1ce0ed9a4ef5245627af0aca3fe1a8a3d94e33542501630dff4e1e408",
   "aggiornato": "2026-12-06"
- }
+ },
+ "flussi_turistici": {
+  "sha256": "34de435ceeba173ccc40b9fdf56c2cfcf07425feb522b10407b72df3b93466e4",
+  "aggiornato": "2026-12-06",
+  "flussi_italia_serie_storica": {
+   "righe": 70,
+   "anni": "1956-2025(d)"
+  },
+  "flussi_comuni_annuali": {
+   "righe": 43972,
+   "anni": "2014-2025"
+  },
+  "flussi_comuni_mensili": {
+   "righe": 9880,
+   "anni": "2022-2025"
+  },
+  "flussi_province_provenienza": {
+   "righe": 53928,
+   "anni": "2019-2025"
+  }
+ },
+ "pendolarismo": {}
 }
