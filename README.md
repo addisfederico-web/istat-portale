@@ -1,2 +1,25 @@
 # istat-portale-immobiliare
-Comuni, confini 2026, popolazione per età, bilancio demografico, abitazioni occupate/non occupate e proprietà/affitto
+
+Dati Istat per comune, aggiornati in automatico ogni mese da GitHub Actions.
+
+## File
+
+| File | Contenuto | Storico |
+|---|---|---|
+| `dati/comuni/comuni_italiani.csv` | Elenco ufficiale dei comuni: codice Istat, codice catastale, provincia, sigla, regione, NUTS | situazione attuale |
+| `dati/confini/comuni.geojson`, `province.geojson`, `regioni.geojson` | Confini generalizzati (WGS84) | ultimo anno pubblicato |
+| `dati/popolazione/popolazione_ANNO.csv` | Popolazione al 1° gennaio: totale, maschi, femmine, età media, 0-14 / 15-64 / 65+, classi quinquennali per sesso | dal 2019 |
+| `dati/bilancio_demografico/bilancio_ANNO.csv` | Nati, morti, iscritti e cancellati (altro comune ed estero), popolazione inizio/fine anno | dal 2019 (`mesi` indica i mesi disponibili per l'anno in corso) |
+| `dati/abitazioni_occupate_non_occupate/*.csv` | Abitazioni occupate e non occupate per comune (censimento permanente) | anni del censimento permanente |
+| `dati/abitazioni_titolo_godimento/*.csv` | Abitazioni in proprietà, in affitto, altro titolo, per comune | anni del censimento permanente |
+| `dati/capacita_ricettiva/*.csv` | Esercizi ricettivi, posti letto, camere per comune e tipo di struttura | tutti gli anni disponibili |
+| `dati/stato.json` | Impronta e data di ogni file scaricato | |
+
+I file SDMX (abitazioni, capacità ricettiva) mantengono i codici Istat delle dimensioni (`REF_AREA` = codice comune, `TIME_PERIOD` = anno, `OBS_VALUE` = valore).
+
+## Aggiornamento
+
+Il workflow gira ogni mese il giorno 3 (o a mano da Actions → *Run workflow*). Si possono eseguire anche singole parti: `python aggiorna_istat.py popolazione bilancio`.
+Ogni file viene riscritto solo se la fonte è cambiata.
+
+Fonte: Istat, licenza CC-BY 4.0.
