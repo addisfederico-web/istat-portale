@@ -115,5 +115,42 @@
    "anni": "2019-2025"
   }
  },
- "pendolarismo": {}
+ "pendolarismo": {},
+ "imprese": {
+  "2018": {
+   "sha256": "281c9074980038df097e19f1505d7fc1c2280e75c8007e9dfc5d21d5f030c2d5",
+   "righe": 394459,
+   "comuni": 7977
+  },
+  "2019": {
+   "sha256": "83beb3bee2099628f0226a5c06dbb8c9ccde6da620d0c037727652cf5e1c1445",
+   "righe": 397785,
+   "comuni": 7917
+  },
+  "2020": {
+   "sha256": "e75fe8a114dad2eda014915664261b5d711aa44b84fdc300929bd54b8a894067",
+   "righe": 399739,
+   "comuni": 7906
+  },
+  "2021": {
+   "sha256": "ff318a793f25fda71dd6d5d90b5b926579c0e8f483508ea4dfd392d1e7961056",
+   "righe": 402946,
+   "comuni": 7904
+  },
+  "2022": {
+   "sha256": "b5a8544f04c227ece64641ce7f79019b2ce43dd4bb0abd8ef5f52a1b4cb96786",
+   "righe": 406191,
+   "comuni": 7906
+  },
+  "2023": {
+   "sha256": "7e7403fecbd0991c7838dea67cf2929a2268ae21d8c97f6f4ffe714f3e1e0615",
+   "righe": 414390,
+   "comuni": 7904
+  },
+  "2024": {
+   "sha256": "acfa890d24bb74f35fdf4b2e39e20d69d38e10aa204fba7619c0b229646b6266",
+   "righe": 389815,
+   "comuni": 7896
+  }
+ }
 }
