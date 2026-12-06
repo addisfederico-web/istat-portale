@@ -7,6 +7,8 @@ Parti (si possono eseguire singolarmente: python aggiorna_istat.py comuni popola
   popolazione  popolazione residente al 1° gennaio per sesso e classi di età (dal 2019)
   bilancio     bilancio demografico annuale: nati, morti, iscritti, cancellati (dal 2019)
   abitazioni   abitazioni occupate e non occupate, titolo di godimento (censimento permanente)
+  flussi       arrivi e presenze turistiche per comune (annuali per tipo di esercizio e residenza
+               dei clienti, mensili), per provincia e paese di provenienza, serie Italia dal 1956
   turismo      capacità degli esercizi ricettivi per comune (posti letto, esercizi)
 
 Ogni parte scarica solo gli anni che mancano (lo stato è in dati/stato.json); i file
@@ -362,8 +364,105 @@ def turismo(stato: dict) -> None:
     scarica_sdmx("capacita_ricettiva", "122_54_DF_DCSC_TUR_1", stato, a_blocchi=True)
 
 
+
+# ------------------------------------------------------------ flussi turistici (arrivi e presenze)
+FLUSSI_URL = "https://esploradati.istat.it/databrowser/DWL/Servizi/DCSC_Occupancy_in_collective_accommodation.zip"
+
+
+def _slug(t) -> str:
+    t = str(t or "").split("/")[0].lower()
+    t = t.replace("extra-alberghieri", "extralberghieri").replace("non residenti", "non_residenti")
+    return re.sub(r"[^a-z0-9]+", "_", t).strip("_")
+
+
+def _foglio(ws, righe_testata: int, inizio: int = 8):
+    """Legge un foglio Istat con più righe di intestazione (celle unite) e restituisce
+    intestazione piatta e righe. Le celle '(*)' (dato riservato) diventano vuote."""
+    rows = ws.iter_rows(values_only=True)
+    testata, sopra = [], []
+    for row in rows:
+        if row and row[0] is not None and str(row[0]).strip().lower().startswith("anno"):
+            testata = list(row)
+            break
+        sopra.append(list(row))
+    sopra = sopra[-(righe_testata - 1):] if righe_testata > 1 else []
+    for r in sopra:  # riempimento delle celle unite verso destra
+        ult = None
+        for i, v in enumerate(r):
+            if v is not None and str(v).strip():
+                ult = v
+            elif i >= inizio:
+                r[i] = ult
+    head = []
+    for i, v in enumerate(testata):
+        parti = [_slug(r[i]) for r in sopra if i < len(r) and i >= inizio and r[i]] + [_slug(v) if v else "flag"]
+        head.append("_".join(x for x in parti if x))
+    ren = {"anno": "anno", "cod_reg": "codice_regione", "regione": "regione", "cod_prov": "codice_provincia",
+           "cod_pro": "codice_provincia", "provincia": "provincia", "comune": "comune",
+           "cod_istat": "codice_istat", "flags": "flag", "flag": "flag", "cre": "codice_residenza",
+           "residenza": "residenza"}
+    head = [ren.get(h, h) for h in head]
+    corpo = []
+    for row in rows:
+        if not row or row[0] is None or not str(row[0]).strip()[:4].isdigit():
+            continue
+        corpo.append(["" if v is None or "*" in str(v) or str(v).strip() == "-" else str(v).strip() for v in row[:len(head)]])
+    return head, corpo
+
+
+def flussi(stato: dict) -> None:
+    import openpyxl
+    r = get(FLUSSI_URL, timeout=600)
+    if r is None:
+        print("flussi turistici: non disponibile")
+        return
+    impronta = sha(r.content)
+    if stato.get("flussi_turistici", {}).get("sha256") == impronta:
+        print("flussi turistici: invariati")
+        return
+    z = zipfile.ZipFile(io.BytesIO(r.content))
+    uscite = {"comunali annuali": ("flussi_comuni_annuali", 3, 8), "comunali mensili": ("flussi_comuni_mensili", 2, 8),
+              "per provenienza": ("flussi_province_provenienza", 2, 7), "italia": ("flussi_italia_serie_storica", 3, 1)}
+    info = {"sha256": impronta, "aggiornato": str(date.today())}
+    for nome in z.namelist():
+        wb = openpyxl.load_workbook(io.BytesIO(z.read(nome)), read_only=True)
+        for ws in wb.worksheets:
+            chiave = next((k for k in uscite if k in ws.title.lower()), None)
+            if not chiave:
+                continue
+            file, nt, inizio = uscite[chiave]
+            if chiave == "italia":
+                head, corpo = _foglio_italia(ws)
+            else:
+                head, corpo = _foglio(ws, nt, inizio)
+            n = scrivi(DATI / "turismo" / f"{file}.csv", head, corpo)
+            anni = sorted({c[0] for c in corpo})
+            info[file] = {"righe": n, "anni": f"{anni[0]}-{anni[-1]}" if anni else ""}
+            print(f"{file}: {n} righe, anni {info[file]['anni']}")
+    stato["flussi_turistici"] = info
+
+
+def _foglio_italia(ws):
+    rows = [list(r) for r in ws.iter_rows(values_only=True)]
+    i = next(k for k, r in enumerate(rows) if r and r[0] and str(r[0]).lower().startswith("anni"))
+    sopra = [rows[i][:], rows[i + 1][:]]
+    for r in sopra:
+        ult = None
+        for k, v in enumerate(r):
+            if k == 0:
+                continue
+            if v is not None and str(v).strip():
+                ult = v
+            else:
+                r[k] = ult
+    head = ["anno"] + ["_".join(_slug(x) for x in (sopra[0][k], sopra[1][k], rows[i + 2][k]) if x)
+                       for k in range(1, len(rows[i + 2])) if rows[i + 2][k]]
+    corpo = [["" if v is None or str(v).strip() == "-" else str(v).strip() for v in r[:len(head)]]
+             for r in rows[i + 3:] if r and r[0] is not None and str(r[0]).strip()[:4].isdigit()]
+    return head, corpo
+
 PARTI = {"comuni": comuni, "confini": confini, "popolazione": popolazione, "bilancio": bilancio,
-         "abitazioni": abitazioni, "turismo": turismo}
+         "abitazioni": abitazioni, "flussi": flussi, "turismo": turismo}
 
 
 def main() -> int:

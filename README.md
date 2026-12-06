@@ -13,6 +13,10 @@ Dati Istat per comune, aggiornati in automatico ogni mese da GitHub Actions.
 | `dati/abitazioni_occupate_non_occupate/*.csv` | Abitazioni occupate e non occupate per comune (censimento permanente) | anni del censimento permanente |
 | `dati/abitazioni_titolo_godimento/*.csv` | Abitazioni in proprietà, in affitto, altro titolo, per comune | anni del censimento permanente |
 | `dati/capacita_ricettiva/*.csv` | Esercizi ricettivi, posti letto, camere per comune e tipo di struttura | tutti gli anni disponibili |
+| `dati/turismo/flussi_comuni_annuali.csv` | Arrivi e presenze turistiche per comune: residenti/non residenti, alberghiero/extralberghiero (vuoto = dato riservato) | anni pubblicati da Istat |
+| `dati/turismo/flussi_comuni_mensili.csv` | Arrivi e presenze per comune e mese (stagionalità) | anni pubblicati da Istat |
+| `dati/turismo/flussi_province_provenienza.csv` | Arrivi e presenze per provincia, tipo di struttura e paese di provenienza | dal 2019 |
+| `dati/turismo/flussi_italia_serie_storica.csv` | Arrivi e presenze in Italia | dal 1956 |
 | `dati/stato.json` | Impronta e data di ogni file scaricato | |
 
 I file SDMX (abitazioni, capacità ricettiva) mantengono i codici Istat delle dimensioni (`REF_AREA` = codice comune, `TIME_PERIOD` = anno, `OBS_VALUE` = valore).

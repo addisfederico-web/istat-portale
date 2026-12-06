@@ -1,6 +1,6 @@
 name: Aggiorna dati Istat
 
-# Ogni mese il giorno 3: comuni, confini, popolazione, bilancio demografico, abitazioni, capacità ricettiva. Scarica solo ciò che è cambiato.
+# Ogni mese il giorno 3: comuni, confini, popolazione, bilancio demografico, abitazioni, flussi turistici, capacità ricettiva. Scarica solo ciò che è cambiato.
 on:
   schedule:
     - cron: "23 4 3 * *"
