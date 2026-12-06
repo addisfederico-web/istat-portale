@@ -15,7 +15,6 @@ Parti (si possono eseguire singolarmente: python aggiorna_istat.py comuni popola
   geografia    altimetria, comuni litoranei, corone urbane, distanze e tempi in auto tra comuni
   nidi         nidi e servizi per la prima infanzia: posti, servizi comunali, indicatori
   previsioni   previsioni comunali della popolazione 2025-2050 (scenario mediano)
-  costruzioni  permessi di costruire: nuovi fabbricati residenziali e non residenziali
   turismo      capacità degli esercizi ricettivi per comune (posti letto, esercizi)
 
 Ogni parte scarica solo gli anni che mancano (lo stato è in dati/stato.json); i file
@@ -322,10 +321,17 @@ def scarica_sdmx(nome: str, flusso: str, stato: dict, a_blocchi: bool) -> None:
     testi = []
     if not a_blocchi:
         t = sdmx(f"{SDMX}/data/{flusso}/{'A' + vuota}")
-        if t is None:
-            print(f"{nome}: non disponibile")
-            return
-        testi.append(t)
+        if t is not None:
+            testi.append(t)
+        else:  # flusso troppo grande per una sola richiesta: un anno alla volta
+            print(f"  {nome}: scarico un anno alla volta")
+            for anno in range(2000, date.today().year + 1):
+                t = sdmx(f"{SDMX}/data/{flusso}/{'A' + vuota}?startPeriod={anno}&endPeriod={anno}")
+                if t and t.count("\n") > 1:
+                    testi.append(t)
+            if not testi:
+                print(f"{nome}: non disponibile")
+                return
     else:
         cod = codici_comuni()
         dopo = "." * (nd - 2)
@@ -675,14 +681,8 @@ def previsioni(stato: dict) -> None:
     scarica_sdmx("previsioni_bilancio", "165_1245_DF_DCIS_PREVCOM_2", stato, a_blocchi=False)
 
 
-def costruzioni(stato: dict) -> None:
-    """Permessi di costruire: nuovi fabbricati residenziali e non residenziali (abitazioni, superfici)."""
-    scarica_sdmx("permessi_residenziali", "111_111_DF_DCSC_PERM_RAP1_1", stato, a_blocchi=False)
-    scarica_sdmx("permessi_non_residenziali", "111_111_DF_DCSC_PERM_RAP1_2", stato, a_blocchi=False)
-
 PARTI = {"comuni": comuni, "confini": confini, "popolazione": popolazione, "bilancio": bilancio,
-         "abitazioni": abitazioni, "flussi": flussi, "pendolarismo": pendolarismo, "imprese": imprese, "bes": bes, "geografia": geografia, "nidi": nidi, "previsioni": previsioni,
-         "costruzioni": costruzioni, "turismo": turismo}
+         "abitazioni": abitazioni, "flussi": flussi, "pendolarismo": pendolarismo, "imprese": imprese, "bes": bes, "geografia": geografia, "nidi": nidi, "previsioni": previsioni, "turismo": turismo}
 
 
 def main() -> int:

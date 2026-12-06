@@ -536,19 +536,5 @@
   "anni": "2025-2050",
   "sha256": "f698fe0b44db52762fab3a9cba68a66140ddc34eaed69f3c3422d6be609857b9",
   "aggiornato": "2026-12-06"
- },
- "permessi_residenziali": {
-  "flusso": "111_111_DF_DCSC_PERM_RAP1_1",
-  "righe": 22,
-  "anni": "2010-2020",
-  "sha256": "37e9eac739204af3ae4331caf765e37b8b9428b9c7bfe63ef58c7a49b59132c9",
-  "aggiornato": "2026-12-06"
- },
- "permessi_non_residenziali": {
-  "flusso": "111_111_DF_DCSC_PERM_RAP1_2",
-  "righe": 11,
-  "anni": "2010-2020",
-  "sha256": "45ef4f1008311d642c4f43654a720c3411bc4d4f75ce7f64045e18f018f3bf4d",
-  "aggiornato": "2026-12-06"
  }
 }
