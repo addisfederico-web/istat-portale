@@ -11,6 +11,8 @@ Parti (si possono eseguire singolarmente: python aggiorna_istat.py comuni popola
                dei clienti, mensili), per provincia e paese di provenienza, serie Italia dal 1956
   pendolarismo matrici origine-destinazione degli spostamenti per lavoro e per studio (censimento 2021)
   imprese      unità locali delle imprese e addetti per comune e attività economica (ASIA, dal 2018)
+  bes          BES dei territori: indicatori di benessere e qualità della vita per provincia
+  geografia    altimetria, comuni litoranei, corone urbane, distanze e tempi in auto tra comuni
   turismo      capacità degli esercizi ricettivi per comune (posti letto, esercizi)
 
 Ogni parte scarica solo gli anni che mancano (lo stato è in dati/stato.json); i file
@@ -553,8 +555,109 @@ def imprese(stato: dict) -> None:
         st[str(anno)] = {"sha256": impronta, "righe": len(acc), "comuni": len({k[0] for k in acc})}
         print(f"imprese {anno}: {len(acc)} righe, {st[str(anno)]['comuni']} comuni")
 
+
+# ------------------------------------------------------------ utilità: fogli Excel -> CSV
+def _xlsx_in_csv(b: bytes, cartella: Path, prefisso: str) -> list[str]:
+    """Ogni foglio del file Excel diventa un CSV (righe vuote tolte, valori così come sono)."""
+    import openpyxl
+    wb = openpyxl.load_workbook(io.BytesIO(b), read_only=True, data_only=True)
+    scritti = []
+    for ws in wb.worksheets:
+        righe = [["" if v is None else str(v).strip() for v in r] for r in ws.iter_rows(values_only=True)]
+        righe = [r for r in righe if any(r)]
+        if not righe:
+            continue
+        nome = f"{prefisso}_{re.sub(r'[^a-z0-9]+', '_', ws.title.lower()).strip('_')}.csv" if len(wb.worksheets) > 1 else f"{prefisso}.csv"
+        cartella.mkdir(parents=True, exist_ok=True)
+        with (cartella / nome).open("w", newline="", encoding="utf-8") as f:
+            csv.writer(f).writerows(righe)
+        scritti.append(nome)
+    return scritti
+
+
+# ------------------------------------------------------------ BES dei territori (qualità della vita per provincia)
+def bes(stato: dict) -> None:
+    """Indicatori del Benessere equo e sostenibile per provincia (salute, istruzione, lavoro, reddito,
+    sicurezza, ambiente, servizi...): ultima edizione pubblicata, serie storiche incluse."""
+    st = stato.setdefault("bes", {})
+    for anno in range(date.today().year, 2023, -1):
+        r = get(f"https://www.istat.it/notizia/bes-dei-territori-edizione-{anno}/", tentativi=1)
+        if r is None:
+            continue
+        link = re.findall(r'href="(https://www\.istat\.it/wp-content/uploads/[^"]+\.zip)"', r.text)
+        if not link:
+            continue
+        z_r = get(link[0], timeout=600)
+        if z_r is None:
+            continue
+        impronta = sha(z_r.content)
+        if st.get("sha256") == impronta:
+            print(f"BES {anno}: invariato")
+            return
+        z = zipfile.ZipFile(io.BytesIO(z_r.content))
+        scritti = []
+        for n in z.namelist():
+            if n.lower().endswith(".xlsx"):
+                base = re.sub(r"[^a-z0-9]+", "_", Path(n).stem.lower()).strip("_")
+                scritti += _xlsx_in_csv(z.read(n), DATI / "bes", base)
+        stato["bes"] = {"edizione": anno, "sha256": impronta, "file": scritti, "aggiornato": str(date.today())}
+        print(f"BES edizione {anno}: {scritti}")
+        return
+    print("BES: nessuna edizione trovata")
+
+
+# ------------------------------------------------------------ geografia dei comuni e distanze
+GEOGRAFIA = "https://www.istat.it/classificazione/principali-statistiche-geografiche-sui-comuni/"
+DISTANZE = "https://www.istat.it/notizia/matrici-di-contiguita-distanza-e-pendolarismo/"
+
+
+def geografia(stato: dict) -> None:
+    """Altimetria, fasce altimetriche, comuni litoranei, corone urbane (poli e cinture) e matrici
+    delle distanze (km e minuti in auto) tra comuni, per regione."""
+    import gzip
+    st = stato.setdefault("geografia", {})
+    r = get(GEOGRAFIA, tentativi=2)
+    if r is not None:
+        for url in sorted(set(re.findall(r'href="(https://www\.istat\.it/wp-content/uploads/[^"]+\.xlsx)"', r.text))):
+            f_r = get(url)
+            if f_r is None:
+                continue
+            impronta = sha(f_r.content)
+            base = re.sub(r"_?(al|dal)?_?\d{2}_\d{2}_\d{4}.*$", "", re.sub(r"[^a-z0-9]+", "_", Path(url).stem.lower())).strip("_")
+            if st.get(base, {}).get("sha256") == impronta:
+                continue
+            scritti = _xlsx_in_csv(f_r.content, DATI / "geografia", base)
+            st[base] = {"url": url, "sha256": impronta, "file": scritti}
+            print(f"geografia {base}: {scritti}")
+    r = get(DISTANZE, tentativi=2)
+    if r is not None:
+        for rel in sorted(set(re.findall(r'href="([^"]*/matrici_distanze/[^"]+\.zip)"', r.text))):
+            url = rel if rel.startswith("http") else "https://www.istat.it" + rel
+            regione = Path(url).stem.lower()
+            z_r = get(url, timeout=600)
+            if z_r is None:
+                continue
+            impronta = sha(z_r.content)
+            if st.get(f"distanze_{regione}", {}).get("sha256") == impronta:
+                continue
+            z = zipfile.ZipFile(io.BytesIO(z_r.content))
+            scritti = []
+            for n in z.namelist():
+                if n.lower().endswith((".csv", ".txt")):
+                    out = DATI / "distanze" / f"{regione}_{re.sub(r'[^a-z0-9]+', '_', Path(n).stem.lower()).strip('_')}.csv.gz"
+                    out.parent.mkdir(parents=True, exist_ok=True)
+                    b = z.read(n)
+                    t = next((b.decode(e) for e in ("utf-8-sig", "cp1252") if _decodifica_ok(b, e)), b.decode("latin-1"))
+                    with gzip.GzipFile(out, "wb", mtime=0) as g:
+                        g.write(t.replace("\r\n", "\n").encode("utf-8"))
+                    scritti.append(out.name)
+                elif n.lower().endswith(".xlsx"):
+                    scritti += _xlsx_in_csv(z.read(n), DATI / "distanze", f"{regione}_{Path(n).stem.lower()}")
+            st[f"distanze_{regione}"] = {"sha256": impronta, "contenuto": z.namelist()[:20], "file": scritti}
+            print(f"distanze {regione}: {z.namelist()[:10]}")
+
 PARTI = {"comuni": comuni, "confini": confini, "popolazione": popolazione, "bilancio": bilancio,
-         "abitazioni": abitazioni, "flussi": flussi, "pendolarismo": pendolarismo, "imprese": imprese, "turismo": turismo}
+         "abitazioni": abitazioni, "flussi": flussi, "pendolarismo": pendolarismo, "imprese": imprese, "bes": bes, "geografia": geografia, "turismo": turismo}
 
 
 def main() -> int:

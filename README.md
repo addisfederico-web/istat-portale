@@ -19,6 +19,9 @@ Dati Istat per comune, aggiornati in automatico ogni mese da GitHub Actions.
 | `dati/turismo/flussi_italia_serie_storica.csv` | Arrivi e presenze in Italia | dal 1956 |
 | `dati/pendolarismo/lavoro_*.csv.gz`, `studio_*.csv.gz` | Matrici del pendolarismo: persone che si spostano ogni giorno dal comune di residenza al comune di lavoro o di studio (formato originale Istat, compresso) | censimento permanente 2021 |
 | `dati/imprese/imprese_<anno>.csv.gz` | Unità locali delle imprese attive e addetti (media annua) per comune e attività economica ATECO a 2 cifre (`TOTALE` = tutte) | dal 2018 |
+| `dati/bes/*.csv` | BES dei territori: indicatori di benessere e qualità della vita per provincia (salute, istruzione, lavoro, reddito, sicurezza, ambiente, servizi), con metadati | ultima edizione, serie storiche incluse |
+| `dati/geografia/*.csv` | Altimetria e fasce altimetriche dei comuni, corone urbane (poli e comuni di cintura) | ultima classificazione |
+| `dati/distanze/*` | Matrici delle distanze in km e dei tempi di percorrenza in auto tra comuni, per regione | ultima versione |
 | `dati/stato.json` | Impronta e data di ogni file scaricato | |
 
 I file SDMX (abitazioni, capacità ricettiva) mantengono i codici Istat delle dimensioni (`REF_AREA` = codice comune, `TIME_PERIOD` = anno, `OBS_VALUE` = valore).
