@@ -15,6 +15,7 @@ Parti (si possono eseguire singolarmente: python aggiorna_istat.py comuni popola
   geografia    altimetria, comuni litoranei, corone urbane, distanze e tempi in auto tra comuni
   nidi         nidi e servizi per la prima infanzia: posti, servizi comunali, indicatori
   previsioni   previsioni comunali della popolazione 2025-2050 (scenario mediano)
+  prezzi_abitazioni  indice dei prezzi delle abitazioni (IPAB), nuove ed esistenti, trimestrale
   turismo      capacità degli esercizi ricettivi per comune (posti letto, esercizi)
 
 Ogni parte scarica solo gli anni che mancano (lo stato è in dati/stato.json); i file
@@ -310,7 +311,7 @@ def codici_comuni() -> list[str]:
         return [r["codice_istat"] for r in csv.DictReader(f)]
 
 
-def scarica_sdmx(nome: str, flusso: str, stato: dict, a_blocchi: bool) -> None:
+def scarica_sdmx(nome: str, flusso: str, stato: dict, a_blocchi: bool, frequenza: str = "A") -> None:
     """Scarica l'intero flusso (tutti gli anni) e lo salva così com'è in formato CSV SDMX
     ridotto alle colonne utili. a_blocchi=True: richieste per gruppi di 35 comuni."""
     nd = n_dimensioni(flusso)
@@ -320,13 +321,13 @@ def scarica_sdmx(nome: str, flusso: str, stato: dict, a_blocchi: bool) -> None:
     vuota = "." * (nd - 1)
     testi = []
     if not a_blocchi:
-        t = sdmx(f"{SDMX}/data/{flusso}/{'A' + vuota}")
+        t = sdmx(f"{SDMX}/data/{flusso}/{frequenza + vuota}")
         if t is not None:
             testi.append(t)
         else:  # flusso troppo grande per una sola richiesta: un anno alla volta
             print(f"  {nome}: scarico un anno alla volta")
             for anno in range(2000, date.today().year + 1):
-                t = sdmx(f"{SDMX}/data/{flusso}/{'A' + vuota}?startPeriod={anno}&endPeriod={anno}")
+                t = sdmx(f"{SDMX}/data/{flusso}/{frequenza + vuota}?startPeriod={anno}&endPeriod={anno}")
                 if t and t.count("\n") > 1:
                     testi.append(t)
             if not testi:
@@ -681,8 +682,25 @@ def previsioni(stato: dict) -> None:
     scarica_sdmx("previsioni_bilancio", "165_1245_DF_DCIS_PREVCOM_2", stato, a_blocchi=False)
 
 
+
+
+def prezzi_abitazioni(stato: dict) -> None:
+    """Indice dei prezzi delle abitazioni (IPAB, Istat): abitazioni nuove ed esistenti, trimestrale,
+    Italia e ripartizioni / grandi comuni dove disponibili."""
+    flussi = []
+    t = sdmx(f"{SDMX}/dataflow/IT1/all/latest", csv_dati=False) or ""
+    for m in re.finditer(r'<structure:Dataflow [^>]*id="(143_497[^"]*)"[^>]*>(.*?)</structure:Dataflow>', t, re.S):
+        nome = re.findall(r'<common:Name xml:lang="it">([^<]+)', m.group(2))
+        flussi.append((m.group(1), nome[0] if nome else m.group(1)))
+    print(f"IPAB: flussi {flussi}")
+    for fid, nome in flussi:
+        if not fid.startswith("143_497_DF"):
+            continue
+        breve = re.sub(r"[^a-z0-9]+", "_", nome.lower()).strip("_")[:50]
+        scarica_sdmx(f"ipab_{breve}", fid, stato, a_blocchi=False, frequenza="")
+
 PARTI = {"comuni": comuni, "confini": confini, "popolazione": popolazione, "bilancio": bilancio,
-         "abitazioni": abitazioni, "flussi": flussi, "pendolarismo": pendolarismo, "imprese": imprese, "bes": bes, "geografia": geografia, "nidi": nidi, "previsioni": previsioni, "turismo": turismo}
+         "abitazioni": abitazioni, "flussi": flussi, "pendolarismo": pendolarismo, "imprese": imprese, "bes": bes, "geografia": geografia, "nidi": nidi, "previsioni": previsioni, "prezzi_abitazioni": prezzi_abitazioni, "turismo": turismo}
 
 
 def main() -> int:
