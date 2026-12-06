@@ -1,0 +1,17 @@
+Campo,Descrizione,Note,Fonte
+COD_RIP,"Codice Istat della Ripartizione geografica secondo la suddivisione del territorio nazionale in: 1) Nord-ovest, 2) Nord-est, 3) Centro, 4) Sud e 5) Isole.","Formato numerico, con validità nell'intervallo 1- 5",Istat- Situas
+COD_REG,Codice Istat della Regione,"Formato numerico, con validità nell'intervallo 1- 20.",Istat- Situas
+COD_UTS,Codice Istat delle Unità Territoriali Sovracomunali,"Le Unità territoriali sovracomunali (Uts), definite a fini statistici, ricomprendono dal 2015 oltre alle Province anche le Città metropolitane, i Liberi consorzi e le unità non amministrative (ex Province del Friuli-Venezia Giulia), al fine di costituire una suddivisione completa del territorio nazionale.  
+Il codice è in formato numerico, con validità nell’intervallo 1-111 per le Province. AI Liberi consorzi restano assegnati i codici delle omonime ex province di orgine (validi nell'intervallo 81-89). Il codice delle Città metropolitane è invece creato sommando '200' al codice della ex provincia di origine. Infine ai soli fini statistici, permangono i codici delle soppresse Province del Friuli-Venezia Giulia, cessate secondo le modalità espresse con L.r. 20/2016.",Istat- Situas
+TIPO_UTS,Tipologia di Unità territoriale sovracomunale (Uts),1=Provincia; 2=Provincia autonoma; 3=Città metropolitana; 4=Libero consorzio di comuni; 5=Unità non amministrativa (ex- province del Friuli-Venezia Giulia),Istat- Situas
+PRO_COM,Codice Istat del Comune in formato numerico,,Istat- Situas
+COMUNE,Denominazione del Comune in lingua italiana e straniera,,Istat- Situas
+COMUNE_A,Denominazione del Comune in lingua straniera per le Province bilingui,,Istat- Situas
+AREA_KMQ,Superficie del Comune in chilometri quadrati,Superficie comunale ricavata dallo strato geografico dei limiti comunali tramite il sistema informativo geografico (GIS) in uso presso l’Istat.,"Istat-Basi territoriali, Confini delle unità amministrative a fini statistici"
+ALT MIN,Altimetria minima del Comune (in metri slm),,Elaborazione Istat su dati Istat e NASADEM_HGTv001
+ALT MAX,Altimetria massima del Comune (in metri slm),,Elaborazione Istat su dati Istat e NASADEM_HGTv001
+RANGE,Differenza tra altimetria massima e minima,,Elaborazione Istat su dati Istat e NASADEM_HGTv001
+MEDIA,Valore medio delle altimetrie (in metri slm),,Elaborazione Istat su dati Istat e NASADEM_HGTv001
+MEDIANA,Valore mediano della distribuzione (in metri slm),,Elaborazione Istat su dati Istat e NASADEM_HGTv001
+ALT CENTR MUN,Altitudine calcolata sul centroide della sezione di censimento 2021 dove risulta collocato il Municipio del Comune.,"Due Comuni presentano il proprio Municipio nel territorio di un altro Comune (Mompantero, il Municipio si trova nel Comune di Susa; Caines/Kuens, il Municipio si trova nel Comune di Rifiano/Riffian). Per alcuni Comuni le altitudini risultano negative",Elaborazione Istat su dati Istat e NASADEM_HGTv001
+STD,Deviazione standard,,Elaborazione Istat su dati Istat e NASADEM_HGTv001

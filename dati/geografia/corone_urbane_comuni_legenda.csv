@@ -1,0 +1,20 @@
+Campo,Descrizione,Note,Fonte
+COD_RIP,Codice Istat della Ripartizione geografica,"Formato numerico, secondo la suddivisione del territorio nazionale in: 1) Nord-ovest, 2) Nord-est, 3) Centro, 4) Sud e 5) Isole.",Istat - Situas
+COD_REG,Codice Istat della Regione,"Formato alfanumerico, con validità nell'intervallo 01- 20.",Istat - Situas
+COD_UTS,Codice Istat della Provincia/Unità Territoriale Sovracomunale,"Le Unità territoriali sovracomunali (Uts), definite a fini statistici, ricomprendono dal 2015 oltre alle Province anche le Città metropolitane, i Liberi consorzi e le unità non amministrative (ex province del Friuli-Venezia Giulia), al fine di costituire una suddivisione completa del territorio nazionale.  
+Il codice è in formato testo, con validità nell’intervallo 001-119 per le province. Ai liberi consorzi restano assegnati i codici delle omonime ex province di origine (validi nell'intervallo 081-089). Il codice delle città metropolitane è invece creato sommando '200' al ""Codice provincia"" di origine. Infine, ai soli fini statistici, permangono i codici delle soppresse province del Friuli-Venezia Giulia, cessate secondo le modalità espresse con L.r. 20/2016.",Istat - Situas
+PRO_COM_T,Codice Istat del Comune in formato alfanumerico,,Istat - Situas
+PRO_COM,Codice Istat del Comune in formato numerico,,Istat - Situas
+COMUNE,Denominazione del Comune in lingua italiana e straniera,,Istat - Situas
+COMUNE_A,Denominazione del Comune in lingua straniera per le Province bilingue,,Istat - Situas
+DEN_RIP,Denominazione della Ripartizione geografica,,Istat - Situas
+DEN_REG,Denominazione della Regione,,Istat - Situas
+DEN_UTS,Denominazione della Provincia o Unità territoriale sovracomunale (Uts),,Istat - Situas
+TIPO_UTS,Codice Tipologia di Provincia/Unità territoriale sovracomunale (Uts),1=Provincia; 2=Provincia autonoma; 3=Città metropolitana; 4=Libero consorzio di comuni; 5=Unità non amministrativa (ex- province del Friuli-Venezia Giulia),Istat - Situas
+DESC_TIPO_UTS,Descrizione estesa della tipologia di Provincia/Uts,,
+CC_REG,Comune capoluogo di regione,1=Comune capoluogo di regione; 0=Comune non capoluogo,Istat - Situas
+CC_UTS,Comune capoluogo di provincia/uts,1=Comune capoluogo di Uts; 0=Comune non capoluogo,Istat - Situas
+CORONA_N,Classificazione dei comuni secondo l'appartenenza o meno alle corone urbane. Le modalità sono espresse in formato numerico.,"0 = Comuni capoluogo di regione, provincia autonoma e/o città metropolitana; 1 = Comuni di I corona: comuni spazialmente contigui ai comuni capoluogo; 2 = Comuni di II corona: comuni spazialmente contigui ai comuni di I corona; 9 = Altri comuni appartenenti alla medesima Unità territoriale sovracomunali (Uts) del comune capoluogo (Flag ""0""); 9999 = Altri comuni non rientranti nelle classi precedenti. 
+Nota. Si applica il criterio dell'ereditarietà degli attributi per i Comuni istituiti mediante fusione o scorporo, nonché nei casi di incorporazione di una unità soppressa.",Istat - Basi territoriali
+SIGLA_CC,Sigla del comune capoluogo di riferimento delle corone urbane,0= per tutti i comuni appartenenti alla classe 9999 del campo Corona N,Istat
+CORONA_T,Classificazione dei comuni per appartenenza o meno alle corone urbane con l'indicazione della sigla del comune capoluogo di riferimento.,"Sigla del comune capoluogo_0 = Comuni capoluogo di regione, provincia autonoma e/o città metropolitana; sigla a del comune capoluogo_1 = Comuni di I corona: comuni spazialmente contigui ai comuni capoluogo; Sigla  del comune capoluogo_2 = Comuni di II corona: comuni spazialmente contigui ai comuni di I corona; sigla  del comune capoluogo_9 = Altri comuni appartenenti alla medesima Unità territoriale sovracomunale (Uts) del Comune capoluogo (Flag ""0""); 9999 = Altri comuni non rientranti nelle classi precedenti. Nota. Come sopra",Istat - Basi territoriali

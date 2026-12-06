@@ -1,0 +1,26 @@
+Campo,Descrizione,Note,Fonte
+COD_RIP,"Codice Istat della Ripartizione geografica secondo la suddivisione del territorio nazionale in: 1) Nord-ovest, 2) Nord-est, 3) Centro, 4) Sud e 5) Isole.","Formato numerico, con validità nell'intervallo 1- 5",Istat- Situas
+COD_REG,Codice Istat della Regione,"Formato numerico, con validità nell'intervallo 1- 20.",Istat- Situas
+COD_UTS,Codice Istat delle Unità Territoriali Sovracomunali,"Le Unità territoriali sovracomunali (Uts), definite a fini statistici, ricomprendono dal 2015 oltre alle Province anche le Città metropolitane, i Liberi consorzi e le unità non amministrative (ex Province del Friuli-Venezia Giulia), al fine di costituire una suddivisione completa del territorio nazionale.  
+Il codice è in formato numerico, con validità nell’intervallo 1-111 per le Province. AI Liberi consorzi restano assegnati i codici delle omonime ex province di orgine (validi nell'intervallo 81-89). Il codice delle Città metropolitane è invece creato sommando '200' al codice della ex provincia di origine. Infine ai soli fini statistici, permangono i codici delle soppresse Province del Friuli-Venezia Giulia, cessate secondo le modalità espresse con L.r. 20/2016.",Istat- Situas
+TIPO_UTS,Tipologia di Unità territoriale sovracomunale (Uts),1=Provincia; 2=Provincia autonoma; 3=Città metropolitana; 4=Libero consorzio di comuni; 5=Unità non amministrativa (ex- province del Friuli-Venezia Giulia),Istat- Situas
+PRO_COM,Codice Istat del Comune in formato numerico,,Istat- Situas
+COMUNE,Denominazione del Comune in lingua italiana e straniera,,Istat- Situas
+COMUNE_A,Denominazione del Comune in lingua straniera per le Province bilingui,,Istat- Situas
+AREA_HA,Superficie del Comune in ettari,Superficie comunale ricavata dallo strato geografico dei limiti comunali tramite il sistema informativo geografico (GIS) in uso presso l’Istat.,"Istat-Basi territoriali, Confini delle unità amministrative a fini statistici"
+Fascia <300,Superficie comunale in ettari ricadente nella Fascia altimetrica inferiore ai 300 metri (slm),,Elaborazione Istat su dati Istat e NASADEM_HGTv001
+Fascia 300-599,Superficie comunale in ettari ricadente nella Fascia altimetrica ricompresa tra i 300 e i 599 metri (slm),,Elaborazione Istat su dati Istat e NASADEM_HGTv001
+Fascia 600-899,Superficie comunale in ettari ricadente nella Fascia altimetrica ricompresa tra i 600 e gli 899 metri (slm),,Elaborazione Istat su dati Istat e NASADEM_HGTv001
+Fascia 900-1199,Superficie comunale in ettari ricadente nella Fascia altimetrica ricompresa tra i 900 e i 1.199 metri (slm),,Elaborazione Istat su dati Istat e NASADEM_HGTv001
+Fascia 1200-1499,Superficie comunale in ettari ricadente nella Fascia altimetrica ricompresa tra i 1.200 e i 1.499 metri (slm),,Elaborazione Istat su dati Istat e NASADEM_HGTv001
+Fascia 1500-1999,Superficie comunale in ettari ricadente nella Fascia altimetrica ricompresa tra i 1.500 e i 1.999 metri (slm),,Elaborazione Istat su dati Istat e NASADEM_HGTv001
+Fascia 2000-2499,Superficie comunale in ettari ricadente nella Fascia altimetrica ricompresa tra i 2000 e i 2.499 metri (slm),,Elaborazione Istat su dati Istat e NASADEM_HGTv001
+Fascia >2500,Superficie comunale in ettari ricadente nella Fascia altimetrica superiore ai 2.500 metri (slm),,Elaborazione Istat su dati Istat e NASADEM_HGTv001
+Perc <300,Percentuale della superficie comunale situata nella fascia altimetrica inferiore ai 300 metri s.l.m.,,Elaborazione Istat su dati Istat e NASADEM_HGTv001
+Perc 300-599,Percentuale della superficie comunale situata nella fascia altimetrica  ricompresa tra i 300 e i 599 metri s.l.m.,,Elaborazione Istat su dati Istat e NASADEM_HGTv001
+Perc 600-899,Percentuale della superficie comunale situata nella fascia altimetrica  ricompresa tra i 600 e i 899 metri s.l.m.,,Elaborazione Istat su dati Istat e NASADEM_HGTv001
+Perc 900-1199,Percentuale della superficie comunale situata nella fascia altimetrica  ricompresa tra i 900 e i 1.199 metri s.l.m.,,Elaborazione Istat su dati Istat e NASADEM_HGTv001
+Perc 1200-1499,Percentuale della superficie comunale situata nella fascia altimetrica  ricompresa tra i 1.200 e i 1.499 metri s.l.m.,,Elaborazione Istat su dati Istat e NASADEM_HGTv001
+Perc 1500-1999,Percentuale della superficie comunale situata nella fascia altimetrica  ricompresa tra i 1.500 e i 1.999 metri s.l.m.,,Elaborazione Istat su dati Istat e NASADEM_HGTv001
+Perc 2000-2499,Percentuale della superficie comunale situata nella fascia altimetrica  ricompresa tra i 2.000 e i 2.499 metri s.l.m.,,Elaborazione Istat su dati Istat e NASADEM_HGTv001
+Perc >2500,Percentuale della superficie comunale situata nella fascia altimetrica superiore ai 2.500 metri s.l.m.,,Elaborazione Istat su dati Istat e NASADEM_HGTv001

@@ -115,42 +115,440 @@
    "anni": "2019-2025"
   }
  },
- "pendolarismo": {},
- "imprese": {
-  "2018": {
-   "sha256": "281c9074980038df097e19f1505d7fc1c2280e75c8007e9dfc5d21d5f030c2d5",
-   "righe": 394459,
-   "comuni": 7977
+ "pendolarismo": {
+  "https://esploradati.istat.it/databrowser/DWL/PERMPOP/MATPEN/matrix_pendoLAVORO_2021.zip": {
+   "sha256": "78795a98d97f75d26f14c66495f798f1ff96a3555587771a52f97e7f96d7bc51",
+   "aggiornato": "2026-12-06"
   },
-  "2019": {
-   "sha256": "83beb3bee2099628f0226a5c06dbb8c9ccde6da620d0c037727652cf5e1c1445",
-   "righe": 397785,
-   "comuni": 7917
-  },
-  "2020": {
-   "sha256": "e75fe8a114dad2eda014915664261b5d711aa44b84fdc300929bd54b8a894067",
-   "righe": 399739,
-   "comuni": 7906
-  },
-  "2021": {
-   "sha256": "ff318a793f25fda71dd6d5d90b5b926579c0e8f483508ea4dfd392d1e7961056",
-   "righe": 402946,
-   "comuni": 7904
-  },
-  "2022": {
-   "sha256": "b5a8544f04c227ece64641ce7f79019b2ce43dd4bb0abd8ef5f52a1b4cb96786",
-   "righe": 406191,
-   "comuni": 7906
-  },
-  "2023": {
-   "sha256": "7e7403fecbd0991c7838dea67cf2929a2268ae21d8c97f6f4ffe714f3e1e0615",
-   "righe": 414390,
-   "comuni": 7904
-  },
-  "2024": {
-   "sha256": "acfa890d24bb74f35fdf4b2e39e20d69d38e10aa204fba7619c0b229646b6266",
-   "righe": 389815,
-   "comuni": 7896
+  "https://esploradati.istat.it/databrowser/DWL/PERMPOP/MATPEN/matrix_pendoSTUDIO_2021.zip": {
+   "sha256": "57b2a126908ad3330a35c32c7e6b1cf94da279d86b7fdd1690197f609a2a4642",
+   "aggiornato": "2026-12-06"
   }
+ },
+ "bes": {
+  "edizione": 2025,
+  "sha256": "90f90043ad3dc3cf190f836851f32f302b08debfa56a2fa1d190a3d28192b72e",
+  "file": [
+   "indicatori_per_provincia_sesso_ed_2025.csv",
+   "metadati_it_ed_2025.csv"
+  ],
+  "aggiornato": "2026-12-06"
+ },
+ "geografia": {
+  "altimetria_comuni": {
+   "url": "https://www.istat.it/wp-content/uploads/2026/02/Altimetria_Comuni-al-31_12_2021.xlsx",
+   "sha256": "8a8add23c594513b914e6f0f37b16a761db353f39b2f7af602e128a8636f9184",
+   "file": [
+    "altimetria_comuni_comuni_31_12_2021.csv",
+    "altimetria_comuni_legenda.csv"
+   ]
+  },
+  "corone_urbane_comuni": {
+   "url": "https://www.istat.it/wp-content/uploads/2026/02/Corone-urbane_Comuni_dal-31-12-2021-luglio26.xlsx",
+   "sha256": "50c17ef35a1af46164d84e26535b3cd9c91d42924bedb7000c0ed12012772b41",
+   "file": [
+    "corone_urbane_comuni_comuni_31_12_2021.csv",
+    "corone_urbane_comuni_comuni_31_12_2022.csv",
+    "corone_urbane_comuni_comuni_31_12_2023.csv",
+    "corone_urbane_comuni_comuni_31_12_2024.csv",
+    "corone_urbane_comuni_comuni_31_12_2025.csv",
+    "corone_urbane_comuni_comuni_01_01_2026.csv",
+    "corone_urbane_comuni_legenda.csv"
+   ]
+  },
+  "fasce_altimetriche_comuni": {
+   "url": "https://www.istat.it/wp-content/uploads/2026/02/Fasce-altimetriche-Comuni-al-31_12_2021.xlsx",
+   "sha256": "9d2bf272571e1fa59cfead6a402137d84056a1f3679aab92b8aef694a5126d57",
+   "file": [
+    "fasce_altimetriche_comuni_com_2021_fasce_altimetriche.csv",
+    "fasce_altimetriche_comuni_legenda.csv"
+   ]
+  },
+  "distanze_abruzzo": {
+   "sha256": "3a342458756de2288b2ca6c89da6e220df47c102c83dd4b86a9c35fa1ab522ab",
+   "contenuto": [
+    "R13_AQ.csv",
+    "R13_CH.csv",
+    "R13_PE.csv",
+    "R13_TE.csv"
+   ],
+   "file": [
+    "abruzzo_r13_aq.csv.gz",
+    "abruzzo_r13_ch.csv.gz",
+    "abruzzo_r13_pe.csv.gz",
+    "abruzzo_r13_te.csv.gz"
+   ]
+  },
+  "distanze_basilicata": {
+   "sha256": "a20fd399eb9dffa7239b0ffb03cde6891e54191098a70cc7eb20f96d5a5b483f",
+   "contenuto": [
+    "R17_MT.csv",
+    "R17_PZ.csv"
+   ],
+   "file": [
+    "basilicata_r17_mt.csv.gz",
+    "basilicata_r17_pz.csv.gz"
+   ]
+  },
+  "distanze_calabria": {
+   "sha256": "1927f0398c23c558738aab6ad86fce2828a13ca9b345d93b1de75c95df898d44",
+   "contenuto": [
+    "R18_CS.csv",
+    "R18_CZ.csv",
+    "R18_KR.csv",
+    "R18_RC.csv",
+    "R18_VV.csv"
+   ],
+   "file": [
+    "calabria_r18_cs.csv.gz",
+    "calabria_r18_cz.csv.gz",
+    "calabria_r18_kr.csv.gz",
+    "calabria_r18_rc.csv.gz",
+    "calabria_r18_vv.csv.gz"
+   ]
+  },
+  "distanze_campania": {
+   "sha256": "7208312c03cac42ecdc5d29c34fbde3a586b66c852da8de311e04756884a2325",
+   "contenuto": [
+    "R15_AV.csv",
+    "R15_BN.csv",
+    "R15_CE.csv",
+    "R15_NA.csv",
+    "R15_SA.csv"
+   ],
+   "file": [
+    "campania_r15_av.csv.gz",
+    "campania_r15_bn.csv.gz",
+    "campania_r15_ce.csv.gz",
+    "campania_r15_na.csv.gz",
+    "campania_r15_sa.csv.gz"
+   ]
+  },
+  "distanze_emilia": {
+   "sha256": "c6a4c64345804a72214cfd7d567a76a67525f241c2884a96b1644f8701c3555e",
+   "contenuto": [
+    "R08_BO.csv",
+    "R08_FC.csv",
+    "R08_FE.csv",
+    "R08_MO.csv",
+    "R08_PC.csv",
+    "R08_PR.csv",
+    "R08_RA.csv",
+    "R08_RE.csv",
+    "R08_RN.csv"
+   ],
+   "file": [
+    "emilia_r08_bo.csv.gz",
+    "emilia_r08_fc.csv.gz",
+    "emilia_r08_fe.csv.gz",
+    "emilia_r08_mo.csv.gz",
+    "emilia_r08_pc.csv.gz",
+    "emilia_r08_pr.csv.gz",
+    "emilia_r08_ra.csv.gz",
+    "emilia_r08_re.csv.gz",
+    "emilia_r08_rn.csv.gz"
+   ]
+  },
+  "distanze_friuli": {
+   "sha256": "1bf1b0a7cea5ef77e73eaff2add48c87fd93a508047c0c167710df77b85bb973",
+   "contenuto": [
+    "R06_GO.csv",
+    "R06_PN.csv",
+    "R06_TS.csv",
+    "R06_UD.csv"
+   ],
+   "file": [
+    "friuli_r06_go.csv.gz",
+    "friuli_r06_pn.csv.gz",
+    "friuli_r06_ts.csv.gz",
+    "friuli_r06_ud.csv.gz"
+   ]
+  },
+  "distanze_lazio": {
+   "sha256": "c7fcf6ad3a5ca52a8909e5af74b07d8df35fd6ee1ac8defd512941c832ea0ecf",
+   "contenuto": [
+    "R12_FR.csv",
+    "R12_LT.csv",
+    "R12_RI.csv",
+    "R12_RM.csv",
+    "R12_VT.csv"
+   ],
+   "file": [
+    "lazio_r12_fr.csv.gz",
+    "lazio_r12_lt.csv.gz",
+    "lazio_r12_ri.csv.gz",
+    "lazio_r12_rm.csv.gz",
+    "lazio_r12_vt.csv.gz"
+   ]
+  },
+  "distanze_liguria": {
+   "sha256": "3748144893b75e629bf611029a10ba208b0e26a08e10969f034e8120f113a0ab",
+   "contenuto": [
+    "R07_GE.csv",
+    "R07_IM.csv",
+    "R07_SP.csv",
+    "R07_SV.csv"
+   ],
+   "file": [
+    "liguria_r07_ge.csv.gz",
+    "liguria_r07_im.csv.gz",
+    "liguria_r07_sp.csv.gz",
+    "liguria_r07_sv.csv.gz"
+   ]
+  },
+  "distanze_lombardia": {
+   "sha256": "a3b857fa851a0eb985d3ea55cf3cfaaa33fcac89e03a90a5f45eb2447c674e02",
+   "contenuto": [
+    "R03_BG.csv",
+    "R03_BS.csv",
+    "R03_CO.csv",
+    "R03_CR.csv",
+    "R03_LC.csv",
+    "R03_LO.csv",
+    "R03_MB.csv",
+    "R03_MI.csv",
+    "R03_MN.csv",
+    "R03_PV.csv",
+    "R03_SO.csv",
+    "R03_VA.csv",
+    "R04_BZ.csv",
+    "R04_TN.csv"
+   ],
+   "file": [
+    "lombardia_r03_bg.csv.gz",
+    "lombardia_r03_bs.csv.gz",
+    "lombardia_r03_co.csv.gz",
+    "lombardia_r03_cr.csv.gz",
+    "lombardia_r03_lc.csv.gz",
+    "lombardia_r03_lo.csv.gz",
+    "lombardia_r03_mb.csv.gz",
+    "lombardia_r03_mi.csv.gz",
+    "lombardia_r03_mn.csv.gz",
+    "lombardia_r03_pv.csv.gz",
+    "lombardia_r03_so.csv.gz",
+    "lombardia_r03_va.csv.gz",
+    "lombardia_r04_bz.csv.gz",
+    "lombardia_r04_tn.csv.gz"
+   ]
+  },
+  "distanze_marche": {
+   "sha256": "9ea7ad6518b900bea0bd393224f1884cad9f18d6c1d4cf146032796155d9408b",
+   "contenuto": [
+    "R11_AN.csv",
+    "R11_AP.csv",
+    "R11_FM.csv",
+    "R11_MC.csv",
+    "R11_PU.csv"
+   ],
+   "file": [
+    "marche_r11_an.csv.gz",
+    "marche_r11_ap.csv.gz",
+    "marche_r11_fm.csv.gz",
+    "marche_r11_mc.csv.gz",
+    "marche_r11_pu.csv.gz"
+   ]
+  },
+  "distanze_molise": {
+   "sha256": "53985f6ae6a99828f4962f83a9c4c8cfa4afed503641723afc69211e3247180e",
+   "contenuto": [
+    "R14_CB.csv",
+    "R14_IS.csv"
+   ],
+   "file": [
+    "molise_r14_cb.csv.gz",
+    "molise_r14_is.csv.gz"
+   ]
+  },
+  "distanze_piemonte": {
+   "sha256": "e68fca8b6cf383d1bfdc4b51d1421b5ca51739b03f409c4eb9e7b3debd8e7987",
+   "contenuto": [
+    "R01_AL.csv",
+    "R01_AT.csv",
+    "R01_BI.csv",
+    "R01_CN.csv",
+    "R01_NO.csv",
+    "R01_TO.csv",
+    "R01_VB.csv",
+    "R01_VC.csv"
+   ],
+   "file": [
+    "piemonte_r01_al.csv.gz",
+    "piemonte_r01_at.csv.gz",
+    "piemonte_r01_bi.csv.gz",
+    "piemonte_r01_cn.csv.gz",
+    "piemonte_r01_no.csv.gz",
+    "piemonte_r01_to.csv.gz",
+    "piemonte_r01_vb.csv.gz",
+    "piemonte_r01_vc.csv.gz"
+   ]
+  },
+  "distanze_puglia": {
+   "sha256": "00e09eb620f3b10dd73ce9a17e58ef87389807d17389464b469c80dc0f67e250",
+   "contenuto": [
+    "R16_BA.csv",
+    "R16_BR.csv",
+    "R16_BT.csv",
+    "R16_FG.csv",
+    "R16_LE.csv",
+    "R16_TA.csv"
+   ],
+   "file": [
+    "puglia_r16_ba.csv.gz",
+    "puglia_r16_br.csv.gz",
+    "puglia_r16_bt.csv.gz",
+    "puglia_r16_fg.csv.gz",
+    "puglia_r16_le.csv.gz",
+    "puglia_r16_ta.csv.gz"
+   ]
+  },
+  "distanze_sardegna": {
+   "sha256": "768a0005f3e6b434b3a026b7bbb6e3df9b1154bb2b42c47772aef83c39b6b68e",
+   "contenuto": [
+    "R20_CA.csv",
+    "R20_NU.csv",
+    "R20_OR.csv",
+    "R20_SS.csv",
+    "R20_SU.csv"
+   ],
+   "file": [
+    "sardegna_r20_ca.csv.gz",
+    "sardegna_r20_nu.csv.gz",
+    "sardegna_r20_or.csv.gz",
+    "sardegna_r20_ss.csv.gz",
+    "sardegna_r20_su.csv.gz"
+   ]
+  },
+  "distanze_sicilia": {
+   "sha256": "abbba1ce79435ec7c8aba73a34d2a5b0f346e28ab21278562d7aab10ab0821cf",
+   "contenuto": [
+    "R19_AG.csv",
+    "R19_CL.csv",
+    "R19_CT.csv",
+    "R19_EN.csv",
+    "R19_ME.csv",
+    "R19_PA.csv",
+    "R19_RG.csv",
+    "R19_SR.csv",
+    "R19_TP.csv"
+   ],
+   "file": [
+    "sicilia_r19_ag.csv.gz",
+    "sicilia_r19_cl.csv.gz",
+    "sicilia_r19_ct.csv.gz",
+    "sicilia_r19_en.csv.gz",
+    "sicilia_r19_me.csv.gz",
+    "sicilia_r19_pa.csv.gz",
+    "sicilia_r19_rg.csv.gz",
+    "sicilia_r19_sr.csv.gz",
+    "sicilia_r19_tp.csv.gz"
+   ]
+  },
+  "distanze_toscana": {
+   "sha256": "b64455353e2ed4827ba2d8721bc7cd87b4c43738fcedb59d5e78729b68083948",
+   "contenuto": [
+    "R09_AR.csv",
+    "R09_FI.csv",
+    "R09_GR.csv",
+    "R09_LI.csv",
+    "R09_LU.csv",
+    "R09_MS.csv",
+    "R09_PI.csv",
+    "R09_PO.csv",
+    "R09_PT.csv",
+    "R09_SI.csv"
+   ],
+   "file": [
+    "toscana_r09_ar.csv.gz",
+    "toscana_r09_fi.csv.gz",
+    "toscana_r09_gr.csv.gz",
+    "toscana_r09_li.csv.gz",
+    "toscana_r09_lu.csv.gz",
+    "toscana_r09_ms.csv.gz",
+    "toscana_r09_pi.csv.gz",
+    "toscana_r09_po.csv.gz",
+    "toscana_r09_pt.csv.gz",
+    "toscana_r09_si.csv.gz"
+   ]
+  },
+  "distanze_trentino": {
+   "sha256": "c30326fbfecec8632c244b5e00c29b721855f1bd188313db5f0a58e0ea6937d0",
+   "contenuto": [
+    "R04_BZ.csv",
+    "R04_TN.csv"
+   ],
+   "file": [
+    "trentino_r04_bz.csv.gz",
+    "trentino_r04_tn.csv.gz"
+   ]
+  },
+  "distanze_umbria": {
+   "sha256": "48c193297ba3359f1e63ec990da795a254712db5058de87ad342b58145a6dc7e",
+   "contenuto": [
+    "R10_PG.csv",
+    "R10_TR.csv"
+   ],
+   "file": [
+    "umbria_r10_pg.csv.gz",
+    "umbria_r10_tr.csv.gz"
+   ]
+  },
+  "distanze_valledaosta": {
+   "sha256": "53359bb3718b856ffebee7c562f368aada9307ac108dff45a31bcd68794197fd",
+   "contenuto": [
+    "R02_AO.csv"
+   ],
+   "file": [
+    "valledaosta_r02_ao.csv.gz"
+   ]
+  },
+  "distanze_veneto": {
+   "sha256": "7049c1d3183f6e7d8745764926f990530932549656df12235024bdc4e40ae28f",
+   "contenuto": [
+    "R05_BL.csv",
+    "R05_PD.csv",
+    "R05_RO.csv",
+    "R05_TV.csv",
+    "R05_VE.csv",
+    "R05_VI.csv",
+    "R05_VR.csv"
+   ],
+   "file": [
+    "veneto_r05_bl.csv.gz",
+    "veneto_r05_pd.csv.gz",
+    "veneto_r05_ro.csv.gz",
+    "veneto_r05_tv.csv.gz",
+    "veneto_r05_ve.csv.gz",
+    "veneto_r05_vi.csv.gz",
+    "veneto_r05_vr.csv.gz"
+   ]
+  }
+ },
+ "previsioni_indicatori": {
+  "flusso": "165_1245_DF_DCIS_PREVCOM_4",
+  "righe": 258024,
+  "anni": "2025-2050",
+  "sha256": "712c4f78a1dc691fb3bdbe8102bf27345707e46cc881cf2dabfd116c702cd19e",
+  "aggiornato": "2026-12-06"
+ },
+ "previsioni_bilancio": {
+  "flusso": "165_1245_DF_DCIS_PREVCOM_2",
+  "righe": 645060,
+  "anni": "2025-2050",
+  "sha256": "f698fe0b44db52762fab3a9cba68a66140ddc34eaed69f3c3422d6be609857b9",
+  "aggiornato": "2026-12-06"
+ },
+ "permessi_residenziali": {
+  "flusso": "111_111_DF_DCSC_PERM_RAP1_1",
+  "righe": 22,
+  "anni": "2010-2020",
+  "sha256": "37e9eac739204af3ae4331caf765e37b8b9428b9c7bfe63ef58c7a49b59132c9",
+  "aggiornato": "2026-12-06"
+ },
+ "permessi_non_residenziali": {
+  "flusso": "111_111_DF_DCSC_PERM_RAP1_2",
+  "righe": 11,
+  "anni": "2010-2020",
+  "sha256": "45ef4f1008311d642c4f43654a720c3411bc4d4f75ce7f64045e18f018f3bf4d",
+  "aggiornato": "2026-12-06"
  }
 }
