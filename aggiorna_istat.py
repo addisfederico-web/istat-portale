@@ -9,6 +9,7 @@ Parti (si possono eseguire singolarmente: python aggiorna_istat.py comuni popola
   abitazioni   abitazioni occupate e non occupate, titolo di godimento (censimento permanente)
   flussi       arrivi e presenze turistiche per comune (annuali per tipo di esercizio e residenza
                dei clienti, mensili), per provincia e paese di provenienza, serie Italia dal 1956
+  pendolarismo matrici origine-destinazione degli spostamenti per lavoro e per studio (censimento 2021)
   turismo      capacità degli esercizi ricettivi per comune (posti letto, esercizi)
 
 Ogni parte scarica solo gli anni che mancano (lo stato è in dati/stato.json); i file
@@ -461,8 +462,55 @@ def _foglio_italia(ws):
              for r in rows[i + 3:] if r and r[0] is not None and str(r[0]).strip()[:4].isdigit()]
     return head, corpo
 
+
+# ------------------------------------------------------------ pendolarismo (matrici origine-destinazione)
+PENDOLARISMO = {"lavoro": "https://www.istat.it/notizia/matrice-di-pendolarismo-per-lavoro/",
+                "studio": "https://www.istat.it/notizia/matrice-di-pendolarismo-per-studio/"}
+
+
+def pendolarismo(stato: dict) -> None:
+    """Matrici del censimento permanente: per ogni coppia comune di residenza - comune di
+    destinazione, persone che si spostano per lavoro o studio. Salvate compresse (.csv.gz)."""
+    import gzip
+    st = stato.setdefault("pendolarismo", {})
+    for motivo, pagina in PENDOLARISMO.items():
+        r = get(pagina, tentativi=2)
+        if r is None:
+            print(f"pendolarismo {motivo}: pagina non raggiungibile")
+            continue
+        zips = sorted(set(re.findall(r'href="(https://www\.istat\.it/[^"]+\.zip)"', r.text)))
+        for url in zips:
+            z_r = get(url, timeout=900)
+            if z_r is None:
+                continue
+            impronta = sha(z_r.content)
+            if st.get(url, {}).get("sha256") == impronta:
+                print(f"pendolarismo {motivo}: invariato")
+                continue
+            z = zipfile.ZipFile(io.BytesIO(z_r.content))
+            for nome in z.namelist():
+                if not nome.lower().endswith((".csv", ".txt")):
+                    continue
+                b = z.read(nome)
+                t = next((b.decode(e) for e in ("utf-8-sig", "cp1252") if _decodifica_ok(b, e)), b.decode("latin-1"))
+                base = re.sub(r"[^a-z0-9]+", "_", Path(nome).stem.lower()).strip("_")
+                out = DATI / "pendolarismo" / f"{motivo}_{base}.csv.gz"
+                out.parent.mkdir(parents=True, exist_ok=True)
+                with gzip.open(out, "wt", encoding="utf-8", newline="") as f:
+                    f.write(t.replace("\r\n", "\n"))
+                print(f"pendolarismo {motivo}: {out.name} {t.count(chr(10))} righe")
+            st[url] = {"sha256": impronta, "aggiornato": str(date.today())}
+
+
+def _decodifica_ok(b: bytes, enc: str) -> bool:
+    try:
+        b.decode(enc)
+        return True
+    except UnicodeDecodeError:
+        return False
+
 PARTI = {"comuni": comuni, "confini": confini, "popolazione": popolazione, "bilancio": bilancio,
-         "abitazioni": abitazioni, "flussi": flussi, "turismo": turismo}
+         "abitazioni": abitazioni, "flussi": flussi, "pendolarismo": pendolarismo, "turismo": turismo}
 
 
 def main() -> int:

@@ -17,6 +17,7 @@ Dati Istat per comune, aggiornati in automatico ogni mese da GitHub Actions.
 | `dati/turismo/flussi_comuni_mensili.csv` | Arrivi e presenze per comune e mese (stagionalità) | anni pubblicati da Istat |
 | `dati/turismo/flussi_province_provenienza.csv` | Arrivi e presenze per provincia, tipo di struttura e paese di provenienza | dal 2019 |
 | `dati/turismo/flussi_italia_serie_storica.csv` | Arrivi e presenze in Italia | dal 1956 |
+| `dati/pendolarismo/lavoro_*.csv.gz`, `studio_*.csv.gz` | Matrici del pendolarismo: persone che si spostano ogni giorno dal comune di residenza al comune di lavoro o di studio (formato originale Istat, compresso) | censimento permanente 2021 |
 | `dati/stato.json` | Impronta e data di ogni file scaricato | |
 
 I file SDMX (abitazioni, capacità ricettiva) mantengono i codici Istat delle dimensioni (`REF_AREA` = codice comune, `TIME_PERIOD` = anno, `OBS_VALUE` = valore).
