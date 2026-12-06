@@ -22,6 +22,9 @@ Dati Istat per comune, aggiornati in automatico ogni mese da GitHub Actions.
 | `dati/bes/*.csv` | BES dei territori: indicatori di benessere e qualità della vita per provincia (salute, istruzione, lavoro, reddito, sicurezza, ambiente, servizi), con metadati | ultima edizione, serie storiche incluse |
 | `dati/geografia/*.csv` | Altimetria e fasce altimetriche dei comuni, corone urbane (poli e comuni di cintura) | ultima classificazione |
 | `dati/distanze/*` | Matrici delle distanze in km e dei tempi di percorrenza in auto tra comuni, per regione | ultima versione |
+| `dati/nidi_servizi_territorio/*.csv`, `dati/nidi_servizi_comunali/*.csv`, `dati/nidi_indicatori_province/*.csv` | Nidi e servizi per la prima infanzia: servizi e posti autorizzati, servizi offerti dai comuni, indicatori (posti ogni 100 bambini) | anni educativi disponibili |
+| `dati/previsioni_indicatori/*.csv`, `dati/previsioni_bilancio/*.csv` | Previsioni comunali della popolazione (scenario mediano): popolazione, struttura per età, nascite, decessi, migrazioni | 2025-2050 |
+| `dati/permessi_residenziali/*.csv`, `dati/permessi_non_residenziali/*.csv` | Permessi di costruire: nuovi fabbricati, abitazioni e superfici | dal 2010 |
 | `dati/stato.json` | Impronta e data di ogni file scaricato | |
 
 I file SDMX (abitazioni, capacità ricettiva) mantengono i codici Istat delle dimensioni (`REF_AREA` = codice comune, `TIME_PERIOD` = anno, `OBS_VALUE` = valore).

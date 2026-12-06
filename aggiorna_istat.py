@@ -13,6 +13,9 @@ Parti (si possono eseguire singolarmente: python aggiorna_istat.py comuni popola
   imprese      unità locali delle imprese e addetti per comune e attività economica (ASIA, dal 2018)
   bes          BES dei territori: indicatori di benessere e qualità della vita per provincia
   geografia    altimetria, comuni litoranei, corone urbane, distanze e tempi in auto tra comuni
+  nidi         nidi e servizi per la prima infanzia: posti, servizi comunali, indicatori
+  previsioni   previsioni comunali della popolazione 2025-2050 (scenario mediano)
+  costruzioni  permessi di costruire: nuovi fabbricati residenziali e non residenziali
   turismo      capacità degli esercizi ricettivi per comune (posti letto, esercizi)
 
 Ogni parte scarica solo gli anni che mancano (lo stato è in dati/stato.json); i file
@@ -656,8 +659,30 @@ def geografia(stato: dict) -> None:
             st[f"distanze_{regione}"] = {"sha256": impronta, "contenuto": z.namelist()[:20], "file": scritti}
             print(f"distanze {regione}: {z.namelist()[:10]}")
 
+
+def nidi(stato: dict) -> None:
+    """Nidi e servizi integrativi per la prima infanzia: servizi e posti autorizzati sul territorio
+    e servizi offerti dai comuni (iscritti, spesa), per provincia e comune."""
+    scarica_sdmx("nidi_servizi_territorio", "47_850_DF_DCIS_SERVSOCEDU1_6", stato, a_blocchi=False)
+    scarica_sdmx("nidi_servizi_comunali", "47_850_DF_DCIS_SERVSOCEDU1_3", stato, a_blocchi=False)
+    scarica_sdmx("nidi_indicatori_province", "47_850_DF_DCIS_SERVSOCEDU1_1", stato, a_blocchi=False)
+
+
+def previsioni(stato: dict) -> None:
+    """Previsioni comunali della popolazione 2025-2050 (scenario mediano): indicatori strutturali
+    (popolazione, età media, indice di vecchiaia...) e componenti del bilancio demografico."""
+    scarica_sdmx("previsioni_indicatori", "165_1245_DF_DCIS_PREVCOM_4", stato, a_blocchi=False)
+    scarica_sdmx("previsioni_bilancio", "165_1245_DF_DCIS_PREVCOM_2", stato, a_blocchi=False)
+
+
+def costruzioni(stato: dict) -> None:
+    """Permessi di costruire: nuovi fabbricati residenziali e non residenziali (abitazioni, superfici)."""
+    scarica_sdmx("permessi_residenziali", "111_111_DF_DCSC_PERM_RAP1_1", stato, a_blocchi=False)
+    scarica_sdmx("permessi_non_residenziali", "111_111_DF_DCSC_PERM_RAP1_2", stato, a_blocchi=False)
+
 PARTI = {"comuni": comuni, "confini": confini, "popolazione": popolazione, "bilancio": bilancio,
-         "abitazioni": abitazioni, "flussi": flussi, "pendolarismo": pendolarismo, "imprese": imprese, "bes": bes, "geografia": geografia, "turismo": turismo}
+         "abitazioni": abitazioni, "flussi": flussi, "pendolarismo": pendolarismo, "imprese": imprese, "bes": bes, "geografia": geografia, "nidi": nidi, "previsioni": previsioni,
+         "costruzioni": costruzioni, "turismo": turismo}
 
 
 def main() -> int:
