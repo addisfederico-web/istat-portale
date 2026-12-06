@@ -465,8 +465,7 @@ def _foglio_italia(ws):
 
 
 # ------------------------------------------------------------ pendolarismo (matrici origine-destinazione)
-PENDOLARISMO = {"lavoro": "https://www.istat.it/notizia/matrice-di-pendolarismo-per-lavoro/",
-                "studio": "https://www.istat.it/notizia/matrice-di-pendolarismo-per-studio/"}
+PENDOLARISMO_URL = "https://esploradati.istat.it/databrowser/DWL/PERMPOP/MATPEN/matrix_pendo{motivo}_{anno}.zip"
 
 
 def pendolarismo(stato: dict) -> None:
@@ -474,28 +473,25 @@ def pendolarismo(stato: dict) -> None:
     destinazione, persone che si spostano per lavoro o studio. Salvate compresse (.csv.gz)."""
     import gzip
     st = stato.setdefault("pendolarismo", {})
-    for motivo, pagina in PENDOLARISMO.items():
-        r = get(pagina, tentativi=2)
-        if r is None:
-            print(f"pendolarismo {motivo}: pagina non raggiungibile")
-            continue
-        zips = sorted(set(re.findall(r'href="(https://www\.istat\.it/[^"]+\.zip)"', r.text)))
-        for url in zips:
-            z_r = get(url, timeout=900)
-            if z_r is None:
+    for motivo in ("lavoro", "studio"):
+        for anno in range(2021, date.today().year + 1):  # edizioni del censimento permanente
+            url = PENDOLARISMO_URL.format(motivo=motivo.upper(), anno=anno)
+            z_r = get(url, tentativi=1, timeout=900)
+            if z_r is None or z_r.content[:2] != b"PK":
                 continue
             impronta = sha(z_r.content)
             if st.get(url, {}).get("sha256") == impronta:
                 print(f"pendolarismo {motivo}: invariato")
                 continue
             z = zipfile.ZipFile(io.BytesIO(z_r.content))
+            print(f"pendolarismo {motivo} {anno}: {z.namelist()}")
             for nome in z.namelist():
                 if not nome.lower().endswith((".csv", ".txt")):
                     continue
                 b = z.read(nome)
                 t = next((b.decode(e) for e in ("utf-8-sig", "cp1252") if _decodifica_ok(b, e)), b.decode("latin-1"))
                 base = re.sub(r"[^a-z0-9]+", "_", Path(nome).stem.lower()).strip("_")
-                out = DATI / "pendolarismo" / f"{motivo}_{base}.csv.gz"
+                out = DATI / "pendolarismo" / f"{motivo}_{anno}_{base}.csv.gz"
                 out.parent.mkdir(parents=True, exist_ok=True)
                 with gzip.open(out, "wt", encoding="utf-8", newline="") as f:
                     f.write(t.replace("\r\n", "\n"))
