@@ -1,4 +1,4 @@
-# istat-portale-immobiliare
+# istat-portale
 
 Dati Istat per comune, aggiornati in automatico ogni mese da GitHub Actions.
 
