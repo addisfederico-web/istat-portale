@@ -783,7 +783,11 @@ def permessi_territorio(stato: dict) -> None:
                 z = zipfile.ZipFile(io.BytesIO(c))
                 for n in z.namelist():
                     if n.lower().endswith(".xlsx"):
-                        scritti += _xlsx_in_csv(z.read(n), cartella, re.sub(r"[^a-z0-9]+", "_", Path(n).stem.lower())[:40])
+                        try:
+                            scritti += _xlsx_in_csv(z.read(n), cartella,
+                                                    re.sub(r"[^a-z0-9]+", "_", Path(n).stem.lower())[:40])
+                        except Exception as e:  # es. vecchio formato .xls con estensione .xlsx
+                            print(f"  {n}: non leggibile ({e})")
             else:
                 scritti += _xlsx_in_csv(c, cartella, base)
         stato["permessi_territorio"] = {"anno": anno, "sha256": impronta, "file": scritti, "aggiornato": str(date.today())}
