@@ -740,12 +740,54 @@ def permessi(stato: dict) -> None:
     for m in re.finditer(r'<structure:Dataflow [^>]*id="([^"]+)"[^>]*>(.*?)</structure:Dataflow>', t, re.S):
         nome = re.findall(r'<common:Name xml:lang="it">([^<]+)', m.group(2))
         nome = nome[0] if nome else m.group(1)
-        if re.search(r"permess", nome, re.I) or "PERM" in m.group(1).upper():
+        # solo i permessi di costruire (non i permessi di soggiorno né altri flussi con "PERM" nel codice)
+        if "DCSC_PERM" in m.group(1).upper() or re.search(r"permess\w* di costruire", nome, re.I):
             flussi.append((m.group(1), nome))
     print(f"Permessi di costruire: flussi {flussi}")
     for fid, nome in flussi:
         breve = re.sub(r"[^a-z0-9]+", "_", nome.lower()).strip("_")[:50]
         scarica_sdmx(f"permessi_{breve}", fid, stato, a_blocchi=False, frequenza="")
+    permessi_territorio(stato)
+
+
+def permessi_territorio(stato: dict) -> None:
+    """Tavole annuali "Statistiche sui permessi di costruire" (dettaglio per regione e provincia):
+    i flussi SDMX hanno solo il totale Italia. Ultima edizione pubblicata, un CSV per foglio."""
+    st = stato.get("permessi_territorio", {})
+    for anno in range(date.today().year, 2020, -1):
+        r = get(f"https://www.istat.it/tavole-di-dati/statistiche-sui-permessi-di-costruire-anno-{anno}/", tentativi=1)
+        if r is None:
+            continue
+        link = sorted(set(re.findall(r'href="(https://www\.istat\.it/wp-content/uploads/[^"]+\.(?:xlsx|zip))"', r.text)))
+        if not link:
+            continue
+        print(f"Permessi per territorio, anno {anno}: {link}")
+        contenuti = []
+        for u in link:
+            x = get(u, timeout=600)
+            if x is not None:
+                contenuti.append((u, x.content))
+        impronta = sha(b"".join(c for _, c in contenuti))
+        if st.get("sha256") == impronta:
+            print("Permessi per territorio: invariati")
+            return
+        cartella = DATI / "permessi_territorio"
+        for vecchio in cartella.glob("*.csv") if cartella.exists() else []:
+            vecchio.unlink()
+        scritti = []
+        for u, c in contenuti:
+            base = re.sub(r"[^a-z0-9]+", "_", Path(u).stem.lower()).strip("_")[:40]
+            if u.endswith(".zip"):
+                z = zipfile.ZipFile(io.BytesIO(c))
+                for n in z.namelist():
+                    if n.lower().endswith(".xlsx"):
+                        scritti += _xlsx_in_csv(z.read(n), cartella, re.sub(r"[^a-z0-9]+", "_", Path(n).stem.lower())[:40])
+            else:
+                scritti += _xlsx_in_csv(c, cartella, base)
+        stato["permessi_territorio"] = {"anno": anno, "sha256": impronta, "file": scritti, "aggiornato": str(date.today())}
+        print(f"Permessi per territorio {anno}: {len(scritti)} tabelle")
+        return
+    print("Permessi per territorio: nessuna edizione trovata")
 
 
 PARTI = {"comuni": comuni, "confini": confini, "popolazione": popolazione, "bilancio": bilancio,
