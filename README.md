@@ -27,6 +27,8 @@ Dati Istat per comune, aggiornati in automatico ogni mese da GitHub Actions.
 | `dati/ipab_*/*.csv` | Indice dei prezzi delle abitazioni (IPAB): abitazioni nuove ed esistenti, indici e variazioni, trimestrale | dal 2010 |
 | `dati/permessi_*/*.csv` | Permessi di costruire, totale Italia: numero di nuove abitazioni e superfici autorizzate (residenziale e non residenziale), trimestrale e annuale, cioè l'offerta di nuove costruzioni in arrivo | dal 2000 |
 | `dati/permessi_territorio/*.csv` | Tavole annuali dei permessi di costruire per regione e provincia (un CSV per foglio Excel Istat) | ultima edizione |
+| `dati/disoccupazione/disoccupazione_comuni.csv` | Mercato del lavoro per comune (censimento permanente della popolazione, persone di 15 anni e più): occupati, persone in cerca di occupazione, forze di lavoro, popolazione, tasso di disoccupazione, di occupazione e di attività (%) | dal 2018, annuale (2020 non pubblicato da Istat per il totale) |
+| `dati/disoccupazione/disoccupazione_comuni_eta.csv.gz` | Gli stessi valori per classe di età (`Y15-24`, `Y25-49`, `Y50-64`, `Y_GE65`, `Y_GE15` = totale): il tasso dei 15-24 anni è la disoccupazione giovanile. `nota` segnala i codici di comuni poi soppressi | dal 2018 |
 | `dati/stato.json` | Impronta e data di ogni file scaricato | |
 
 I file SDMX (abitazioni, capacità ricettiva) mantengono i codici Istat delle dimensioni (`REF_AREA` = codice comune, `TIME_PERIOD` = anno, `OBS_VALUE` = valore).
