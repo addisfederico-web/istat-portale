@@ -536,5 +536,82 @@
   "anni": "2025-2050",
   "sha256": "f698fe0b44db52762fab3a9cba68a66140ddc34eaed69f3c3422d6be609857b9",
   "aggiornato": "2026-12-06"
+ },
+ "permessi_indicatori_permessi_di_costruire": {
+  "flusso": "111_111",
+  "righe": 429,
+  "anni": "2010-2026-Q2",
+  "sha256": "269438e73c141be9c7a97d1e30fc0ef92dd0dc4672c5f2e7c1700deb290eb8e0",
+  "aggiornato": "2026-12-07"
+ },
+ "permessi_nuovi_fabbricati_residenziali_dal_2010": {
+  "flusso": "111_111_DF_DCSC_PERM_RAP1_1",
+  "righe": 286,
+  "anni": "2010-2026-Q2",
+  "sha256": "7f3c3804aef10e1c4fd31b99b05641e5ae23c69d76ee40fc080049c4935efb8a",
+  "aggiornato": "2026-12-07"
+ },
+ "permessi_nuova_edilizia_non_residenziale_dal_2010": {
+  "flusso": "111_111_DF_DCSC_PERM_RAP1_2",
+  "righe": 143,
+  "anni": "2010-2026-Q2",
+  "sha256": "4e0e9cd739f1fa623cfa120c73e83d7dfa24c40aa3ef9cb98c7fc4951ac3d21b",
+  "aggiornato": "2026-12-07"
+ },
+ "permessi_nuovi_fabbricati_residenziali_dal_2000_al_2009": {
+  "flusso": "1_111_DF_DCSC_PERM_RAP1_SER_INT_1",
+  "righe": 180,
+  "anni": "2000-2009-Q4",
+  "sha256": "af60346424508513206e5b883b87153a4c18b5cee4d321bff7f51209d4c8fcf8",
+  "aggiornato": "2026-12-07"
+ },
+ "permessi_nuova_edilizia_non_residenziale_dal_2000_al_2009": {
+  "flusso": "1_111_DF_DCSC_PERM_RAP1_SER_INT_2",
+  "righe": 90,
+  "anni": "2000-2009-Q4",
+  "sha256": "649a3b50a7e038b12cde205c67db19a11aba9e26103bffc31db3f542da1c54df",
+  "aggiornato": "2026-12-07"
+ },
+ "permessi_permessi_di_soggiorno_dei_cittadini_non_comunitari": {
+  "flusso": "29_348_DF_DCIS_PERMSOGG1_7",
+  "righe": 30499,
+  "anni": "2008-2026",
+  "sha256": "2fa464bc64b4dfb78d25cc591af063487b6cc11215270a2179fe0546c64d3589",
+  "aggiornato": "2026-12-07"
+ },
+ "permessi_nuovi_rilasci_nell_anno_sesso_cittadinanza_e_class": {
+  "flusso": "29_348_DF_DCIS_PERMSOGG1_10",
+  "righe": 40793,
+  "anni": "2007-2025",
+  "sha256": "ba992df95e81d08d86cecb17cedc85a57bed021dd68e437fa0d74f43181e1f1d",
+  "aggiornato": "2026-12-07"
+ },
+ "permessi_sesso_et_provincia": {
+  "flusso": "29_348_DF_DCIS_PERMSOGG1_11",
+  "righe": 81944,
+  "anni": "2007-2025",
+  "sha256": "162f8aa56872d643d76740961ff967ec3db32e11a883a2a535dab43f0ba2bb6e",
+  "aggiornato": "2026-12-07"
+ },
+ "permessi_nuovi_rilasci_nell_anno_sesso_provincia_motivo_del": {
+  "flusso": "29_348_DF_DCIS_PERMSOGG1_12",
+  "righe": 136207,
+  "anni": "2007-2025",
+  "sha256": "a3ff53c2203bcd08408c88407b07f3c47ace809b2a4a5059a72b252244f9714f",
+  "aggiornato": "2026-12-07"
+ },
+ "permessi_nuovi_rilasci_nell_anno_sesso_cittadinanza_provinc": {
+  "flusso": "29_348_DF_DCIS_PERMSOGG1_8",
+  "righe": 1669108,
+  "anni": "2007-2025",
+  "sha256": "a9703ecdf6cfb2b62dabcd56d928141dfc22f547d29f94b3e9ce6e0b5970e2c9",
+  "aggiornato": "2026-12-07"
+ },
+ "permessi_nuovi_rilasci_nell_anno_sesso_cittadinanza_e_stato": {
+  "flusso": "29_348_DF_DCIS_PERMSOGG1_9",
+  "righe": 14665,
+  "anni": "2007-2025",
+  "sha256": "0ebd18b82a2ac672e0dea4be098620c1bedd65547aea72bd47e069a4432e2825",
+  "aggiornato": "2026-12-07"
  }
 }
