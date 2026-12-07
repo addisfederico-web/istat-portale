@@ -17,6 +17,8 @@ Parti (si possono eseguire singolarmente: python aggiorna_istat.py comuni popola
   previsioni   previsioni comunali della popolazione 2025-2050 (scenario mediano)
   prezzi_abitazioni  indice dei prezzi delle abitazioni (IPAB), nuove ed esistenti, trimestrale
   turismo      capacità degli esercizi ricettivi per comune (posti letto, esercizi)
+  disoccupazione  occupati, in cerca di occupazione e tassi di disoccupazione per comune ed età
+               (censimento permanente, dal 2018)
 
 Ogni parte scarica solo gli anni che mancano (lo stato è in dati/stato.json); i file
 dell'ultimo anno vengono ricontrollati perché Istat a volte li ripubblica.
@@ -790,9 +792,76 @@ def permessi_territorio(stato: dict) -> None:
     print("Permessi per territorio: nessuna edizione trovata")
 
 
+DISOCC_FLUSSO = "DF_DCSS_ISTR_LAV_PEN_2_TV_3"  # censimento permanente: pop. 15+ per condizione professionale ed età, comuni
+DISOCC_STATI = {"1": "occupati", "12": "in_cerca", "22": "forze_lavoro", "99": "popolazione"}
+
+
+def _tasso(num: float, den: float) -> str:
+    return f"{100 * num / den:.2f}" if den > 0 else ""
+
+
+def disoccupazione(stato: dict) -> None:
+    """Occupati, persone in cerca di occupazione, forze di lavoro e tassi di disoccupazione,
+    occupazione e attività per comune e classe di età (censimento permanente della popolazione,
+    un anno alla volta). Sesso: totale."""
+    nd = n_dimensioni(DISOCC_FLUSSO)
+    if nd != 10:
+        print(f"disoccupazione: struttura cambiata ({nd} dimensioni), controllare il flusso")
+        return
+    # FREQ.REF_AREA.INDICATOR.GENDER.AGE_NOCLASS.CITIZENSHIP.EDU_ATTAIN.CUR_ACT_STAT.LOC_DEST.REAS_COMMUTING
+    chiave = "A..RESPOP_AV.T..TOTAL.ALL." + "+".join(DISOCC_STATI) + ".ALL.ALL"
+    comuni_ok = set(codici_comuni())
+    valori: dict[tuple, dict] = defaultdict(dict)  # (codice, anno, eta) -> {stato: valore}
+    for anno in range(2018, ANNO + 1):
+        t = sdmx(f"{SDMX}/data/{DISOCC_FLUSSO}/{chiave}?startPeriod={anno}&endPeriod={anno}")
+        if not t or t.count("\n") < 2:
+            continue
+        rd = csv.DictReader(io.StringIO(t))
+        n = 0
+        for r in rd:
+            area = r["REF_AREA"]
+            if len(area) != 6 or not area.isdigit() or r["OBS_VALUE"] == "":
+                continue
+            valori[(area, r["TIME_PERIOD"], r["AGE_NOCLASS"])][DISOCC_STATI[r["CUR_ACT_STAT"]]] = float(r["OBS_VALUE"])
+            n += 1
+        print(f"  disoccupazione {anno}: {n} valori")
+    if not valori:
+        print("disoccupazione: nessun dato")
+        return
+    righe = []
+    for (cod, anno, eta), v in valori.items():
+        occ, cerca = v.get("occupati", 0.0), v.get("in_cerca", 0.0)
+        fl = v.get("forze_lavoro", occ + cerca)
+        pop = v.get("popolazione", 0.0)
+        righe.append([cod, anno, eta, round(occ), round(cerca), round(fl), round(pop),
+                      _tasso(cerca, fl), _tasso(occ, pop), _tasso(fl, pop),
+                      "" if cod in comuni_ok else "codice non più in uso"])
+    righe.sort()
+    intest = ["codice_istat", "anno", "eta", "occupati", "in_cerca_occupazione", "forze_lavoro",
+              "popolazione_15_anni_e_piu", "tasso_disoccupazione", "tasso_occupazione", "tasso_attivita", "nota"]
+    impronta = hashlib.sha256(repr(righe).encode()).hexdigest()
+    if stato.get("disoccupazione", {}).get("sha256") == impronta:
+        print("disoccupazione: invariato")
+        return
+    cartella = DATI / "disoccupazione"
+    tot = [r for r in righe if r[2] == "Y_GE15"]
+    scrivi(cartella / "disoccupazione_comuni.csv", intest, tot)
+    out = cartella / "disoccupazione_comuni_eta.csv.gz"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with gzip.GzipFile(out, "wb", mtime=0) as g, io.TextIOWrapper(g, encoding="utf-8", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(intest)
+        w.writerows(righe)
+    anni = sorted({r[1] for r in righe})
+    stato["disoccupazione"] = {"flusso": DISOCC_FLUSSO, "righe": len(righe), "anni": f"{anni[0]}-{anni[-1]}",
+                               "classi_eta": sorted({r[2] for r in righe}), "sha256": impronta,
+                               "aggiornato": str(date.today())}
+    print(f"disoccupazione: {len(tot)} righe comune/anno, {len(righe)} con le classi di età, anni {anni[0]}-{anni[-1]}")
+
+
 PARTI = {"comuni": comuni, "confini": confini, "popolazione": popolazione, "bilancio": bilancio,
          "abitazioni": abitazioni, "flussi": flussi, "pendolarismo": pendolarismo, "imprese": imprese, "bes": bes, "geografia": geografia, "nidi": nidi, "previsioni": previsioni, "prezzi_abitazioni": prezzi_abitazioni, "turismo": turismo,
-         "permessi": permessi}
+         "permessi": permessi, "disoccupazione": disoccupazione}
 
 
 def main() -> int:
