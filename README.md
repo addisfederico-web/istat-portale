@@ -12,7 +12,7 @@ Dati Istat per comune, aggiornati in automatico ogni mese da GitHub Actions.
 | `dati/bilancio_demografico/bilancio_ANNO.csv` | Nati, morti, iscritti e cancellati (altro comune ed estero), popolazione inizio/fine anno | dal 2019 (`mesi` indica i mesi disponibili per l'anno in corso) |
 | `dati/abitazioni_occupate_non_occupate/*.csv` | Abitazioni occupate e non occupate per comune (censimento permanente) | anni del censimento permanente |
 | `dati/abitazioni_titolo_godimento/*.csv` | Abitazioni in proprietà, in affitto, altro titolo, per comune | anni del censimento permanente |
-| `dati/capacita_ricettiva/*.csv` | Esercizi ricettivi, posti letto, camere per comune e tipo di struttura | tutti gli anni disponibili |
+| `dati/capacita_ricettiva/capacita_ricettiva_<anno>.csv.gz` | Esercizi ricettivi, posti letto, camere per comune e tipo di struttura (un file compresso per anno) | tutti gli anni disponibili |
 | `dati/turismo/flussi_comuni_annuali.csv` | Arrivi e presenze turistiche per comune: residenti/non residenti, alberghiero/extralberghiero (vuoto = dato riservato) | anni pubblicati da Istat |
 | `dati/turismo/flussi_comuni_mensili.csv` | Arrivi e presenze per comune e mese (stagionalità) | anni pubblicati da Istat |
 | `dati/turismo/flussi_province_provenienza.csv` | Arrivi e presenze per provincia, tipo di struttura e paese di provenienza | dal 2019 |

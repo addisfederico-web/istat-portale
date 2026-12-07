@@ -24,6 +24,7 @@ dell'ultimo anno vengono ricontrollati perché Istat a volte li ripubblica.
 from __future__ import annotations
 
 import csv
+import gzip
 import hashlib
 import io
 import json
@@ -311,15 +312,40 @@ def codici_comuni() -> list[str]:
         return [r["codice_istat"] for r in csv.DictReader(f)]
 
 
-def scarica_sdmx(nome: str, flusso: str, stato: dict, a_blocchi: bool, frequenza: str = "A") -> None:
+class _Righe:
+    """Raccoglie le risposte CSV SDMX tenendo solo le colonne utili e le righe con un valore."""
+
+    def __init__(self) -> None:
+        self.righe: list[list[str]] = []
+        self.head: list[str] | None = None
+
+    def append(self, t: str) -> None:
+        rd = csv.reader(io.StringIO(t))
+        h = next(rd, None)
+        if not h:
+            return
+        tieni = [i for i, c in enumerate(h) if c not in ("DATAFLOW",) and not c.startswith("NOTE_")]
+        if self.head is None:
+            self.head = [h[i] for i in tieni]
+        i_v = h.index("OBS_VALUE")
+        self.righe += [[x[i] for i in tieni] for x in rd if len(x) == len(h) and x[i_v] != ""]
+
+    def __bool__(self) -> bool:
+        return bool(self.righe)
+
+
+def scarica_sdmx(nome: str, flusso: str, stato: dict, a_blocchi: bool, frequenza: str = "A",
+                 per_anno: bool = False) -> None:
     """Scarica l'intero flusso (tutti gli anni) e lo salva così com'è in formato CSV SDMX
-    ridotto alle colonne utili. a_blocchi=True: richieste per gruppi di 35 comuni."""
+    ridotto alle colonne utili. a_blocchi=True: richieste per gruppi di 35 comuni.
+    per_anno=True: un file compresso per anno (flussi che in un unico CSV supererebbero i 100 MB
+    consentiti da GitHub per file)."""
     nd = n_dimensioni(flusso)
     if nd < 2:
         print(f"{nome}: struttura non disponibile")
         return
     vuota = "." * (nd - 1)
-    testi = []
+    testi = _Righe()  # ogni risposta viene ridotta subito alle righe utili: in memoria non restano i testi interi
     if not a_blocchi:
         t = sdmx(f"{SDMX}/data/{flusso}/{frequenza + vuota}")
         if t is not None:
@@ -343,27 +369,37 @@ def scarica_sdmx(nome: str, flusso: str, stato: dict, a_blocchi: bool, frequenza
                 testi.append(t)
             if i % 700 == 0:
                 print(f"  {nome}: {i}/{len(cod)} comuni")
-    righe, head = [], None
-    for t in testi:
-        rd = csv.reader(io.StringIO(t))
-        h = next(rd, None)
-        if not h:
-            continue
-        tieni = [i for i, c in enumerate(h) if c not in ("DATAFLOW",) and not c.startswith("NOTE_")]
-        if head is None:
-            head = [h[i] for i in tieni]
-        righe += [[x[i] for i in tieni] for x in rd if len(x) == len(h) and x[h.index("OBS_VALUE")] != ""]
+    righe, head = testi.righe, testi.head
     if not righe:
         print(f"{nome}: nessun dato")
         return
     righe.sort()
-    impronta = sha("\n".join(",".join(r) for r in righe).encode())
+    h = hashlib.sha256()
+    for i, r in enumerate(righe):
+        h.update((("\n" if i else "") + ",".join(r)).encode())
+    impronta = h.hexdigest()
     if stato.get(nome, {}).get("sha256") == impronta:
         print(f"{nome}: invariato")
         return
-    n = scrivi(DATI / nome / f"{nome}.csv", head, righe)
     i_t = head.index("TIME_PERIOD")
     anni = sorted({r[i_t] for r in righe})
+    if per_anno:
+        cartella = DATI / nome
+        cartella.mkdir(parents=True, exist_ok=True)
+        for vecchio in list(cartella.glob(f"{nome}*.csv")) + list(cartella.glob(f"{nome}_*.csv.gz")):
+            vecchio.unlink()
+        n = 0
+        for anno in anni:
+            out = cartella / f"{nome}_{anno}.csv.gz"
+            with gzip.GzipFile(out, "wb", mtime=0) as g, io.TextIOWrapper(g, encoding="utf-8", newline="") as f:
+                w = csv.writer(f)
+                w.writerow(head)
+                for r in righe:
+                    if r[i_t] == anno:
+                        w.writerow(r)
+                        n += 1
+    else:
+        n = scrivi(DATI / nome / f"{nome}.csv", head, righe)
     stato[nome] = {"flusso": flusso, "righe": n, "anni": f"{anni[0]}-{anni[-1]}", "sha256": impronta,
                    "aggiornato": str(date.today())}
     print(f"{nome}: {n} righe, anni {anni[0]}-{anni[-1]}")
@@ -375,7 +411,7 @@ def abitazioni(stato: dict) -> None:
 
 
 def turismo(stato: dict) -> None:
-    scarica_sdmx("capacita_ricettiva", "122_54_DF_DCSC_TUR_1", stato, a_blocchi=True)
+    scarica_sdmx("capacita_ricettiva", "122_54_DF_DCSC_TUR_1", stato, a_blocchi=True, per_anno=True)
 
 
 
@@ -483,7 +519,6 @@ PENDOLARISMO_URL = "https://esploradati.istat.it/databrowser/DWL/PERMPOP/MATPEN/
 def pendolarismo(stato: dict) -> None:
     """Matrici del censimento permanente: per ogni coppia comune di residenza - comune di
     destinazione, persone che si spostano per lavoro o studio. Salvate compresse (.csv.gz)."""
-    import gzip
     st = stato.setdefault("pendolarismo", {})
     for motivo in ("lavoro", "studio"):
         for anno in range(2021, date.today().year + 1):  # edizioni del censimento permanente
@@ -526,7 +561,6 @@ ASIA = "183_1163_DF_DICA_ASIAULP_TERRIFDATA_7"
 def imprese(stato: dict) -> None:
     """Unità locali delle imprese attive e addetti per comune e attività economica (ATECO a 2 cifre),
     un file per anno. Misura il tessuto economico e il lavoro sul territorio."""
-    import gzip
     st = stato.setdefault("imprese", {})
     ultimo = date.today().year - 1
     for anno in range(2018, ultimo + 1):
@@ -624,7 +658,6 @@ DISTANZE = "https://www.istat.it/notizia/matrici-di-contiguita-distanza-e-pendol
 def geografia(stato: dict) -> None:
     """Altimetria, fasce altimetriche, comuni litoranei, corone urbane (poli e cinture) e matrici
     delle distanze (km e minuti in auto) tra comuni, per regione."""
-    import gzip
     st = stato.setdefault("geografia", {})
     r = get(GEOGRAFIA, tentativi=2)
     if r is not None:
