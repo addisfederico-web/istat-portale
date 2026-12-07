@@ -571,5 +571,19 @@
   "anni": "2000-2009-Q4",
   "sha256": "649a3b50a7e038b12cde205c67db19a11aba9e26103bffc31db3f542da1c54df",
   "aggiornato": "2026-12-07"
+ },
+ "disoccupazione": {
+  "flusso": "DF_DCSS_ISTR_LAV_PEN_2_TV_3",
+  "righe": 261056,
+  "anni": "2018-2024",
+  "classi_eta": [
+   "Y15-24",
+   "Y25-49",
+   "Y50-64",
+   "Y_GE15",
+   "Y_GE65"
+  ],
+  "sha256": "f40ddd2a0da86c9fabf9a772abd6cea9f119d4e782453b2cda5c0c0168a68590",
+  "aggiornato": "2026-12-07"
  }
 }
