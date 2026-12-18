@@ -736,22 +736,51 @@ def prezzi_abitazioni(stato: dict) -> None:
 
 
 def foi(stato: dict) -> None:
-    """Indice dei prezzi al consumo per le famiglie di operai e impiegati (FOI, Istat), mensile:
-    è l'indice usato per l'aggiornamento ISTAT dei canoni d'affitto (di solito il FOI senza tabacchi,
-    al 75% o al 100% della variazione annua). Flussi trovati per nome, perché gli identificativi
-    cambiano tra le basi dell'indice."""
-    flussi = []
+    """Indice FOI (prezzi al consumo per le famiglie di operai e impiegati), Italia, mensile: indice generale
+    e indice senza tabacchi, con variazione sul mese precedente e sullo stesso mese dell'anno prima.
+    La variazione annua del FOI senza tabacchi è quella usata per l'aggiornamento ISTAT dei canoni d'affitto
+    (di solito al 75% o al 100%). Flussi "Foi - mensili ... Ecoicop 2" trovati per nome: il più recente
+    (base 2025) ha la precedenza, quello storico (basi 1995, 2010, 2015) copre i mesi precedenti."""
     t = sdmx(f"{SDMX}/dataflow/IT1/all/latest", csv_dati=False) or ""
+    flussi = []
     for m in re.finditer(r'<structure:Dataflow [^>]*id="([^"]+)"[^>]*>(.*?)</structure:Dataflow>', t, re.S):
         nomi = re.findall(r'<common:Name xml:lang="it">([^<]+)', m.group(2))
-        nome = nomi[0] if nomi else ""
-        n = nome.lower()
-        if "operai e impiegati" in n or re.search(r"\bfoi\b", n):
-            flussi.append((m.group(1), nome))
-    print(f"FOI: flussi {flussi}")
-    for fid, nome in flussi:
-        breve = re.sub(r"[^a-z0-9]+", "_", nome.lower()).strip("_")[:50]
-        scarica_sdmx(f"foi_{breve}", fid, stato, a_blocchi=False, frequenza="")
+        nome = (nomi[0] if nomi else "").lower()
+        if nome.startswith("foi") and "mensili" in nome and "ecoicop 2" in nome and "_DF_" in m.group(1):
+            anni = [int(a) for a in re.findall(r"(?:19|20)\d\d", nome)]
+            flussi.append((max(anni) if anni else 0, m.group(1), nome))
+    flussi.sort(reverse=True)  # prima il più recente
+    print(f"FOI: flussi {[f[1] for f in flussi]}")
+    misure = {"4": "indice", "6": "var_mensile_pct", "7": "var_annua_pct"}
+    serie = {"00": "generale", "00ST": "senza_tabacchi"}
+    righe: dict[tuple[str, str], dict] = {}
+    for _, fid, nome in flussi:
+        testo = sdmx(f"{SDMX}/data/{fid}/M.IT...00+00ST")
+        if not testo:
+            continue
+        for r in csv.DictReader(io.StringIO(testo)):
+            if r.get("MEASURE") not in misure or r.get("ECOICOP_2") not in serie or not r.get("OBS_VALUE"):
+                continue
+            k = (r["TIME_PERIOD"], serie[r["ECOICOP_2"]])
+            base = re.findall(r"base (\d{4})", nome)
+            riga = righe.setdefault(k, {"periodo": k[0], "serie": k[1], "base": base[0] if base else "",
+                                        "flusso": fid})
+            if riga["flusso"] != fid:
+                continue  # il mese c'è già nel flusso più recente
+            riga[misure[r["MEASURE"]]] = r["OBS_VALUE"]
+    if not righe:
+        print("FOI: nessun dato")
+        return
+    ordinate = [righe[k] for k in sorted(righe)]
+    campi = ["periodo", "serie", "indice", "var_mensile_pct", "var_annua_pct", "base", "flusso"]
+    h = hashlib.sha256(json.dumps(ordinate, sort_keys=True).encode()).hexdigest()
+    if stato.get("foi", {}).get("sha256") == h:
+        print("FOI: invariato")
+        return
+    n = scrivi(DATI / "foi" / "foi_italia.csv", campi, [[r.get(c, "") for c in campi] for r in ordinate])
+    stato["foi"] = {"flussi": [f[1] for f in flussi], "righe": n, "dal": ordinate[0]["periodo"],
+                    "al": ordinate[-1]["periodo"], "sha256": h, "aggiornato": str(date.today())}
+    print(f"FOI: {n} righe, {ordinate[0]['periodo']} - {ordinate[-1]['periodo']}")
 
 
 def permessi(stato: dict) -> None:

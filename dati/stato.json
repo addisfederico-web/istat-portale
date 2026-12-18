@@ -664,5 +664,16 @@
    "tavola_1_36_.csv"
   ],
   "aggiornato": "2026-12-07"
+ },
+ "foi": {
+  "flussi": [
+   "169_748_DF_DCSP_FOI1B2025_1",
+   "169_748_DF_DCSP_FOI1B2025_2"
+  ],
+  "righe": 739,
+  "dal": "1996-01",
+  "al": "2026-11",
+  "sha256": "980b27cadcfe85edd1383cf58d383053b2970bb19679302865dd8632f511cfd7",
+  "aggiornato": "2026-12-18"
  }
 }
