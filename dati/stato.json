@@ -665,15 +665,109 @@
   ],
   "aggiornato": "2026-12-07"
  },
- "foi": {
-  "flussi": [
-   "169_748_DF_DCSP_FOI1B2025_1",
-   "169_748_DF_DCSP_FOI1B2025_2"
-  ],
-  "righe": 739,
-  "dal": "1996-01",
-  "al": "2026-11",
-  "sha256": "980b27cadcfe85edd1383cf58d383053b2970bb19679302865dd8632f511cfd7",
+ "foi_foi_pesi_sino_al_2010": {
+  "flusso": "144_107_DF_DCSP_FOI3_1",
+  "righe": 210,
+  "anni": "1996-2010",
+  "sha256": "27d0c273e1543dcf576b6e0b48921015b3db7e9d2bf93a36794fc78d521904b9",
+  "aggiornato": "2026-12-18"
+ },
+ "foi_foi_mensili_sino_al_2010_base_1995": {
+  "flusso": "144_110_DF_DCSP_FOI1_1",
+  "righe": 825090,
+  "anni": "2000-01-2010-12",
+  "sha256": "27a90234f2c23ff5bcec9bafabc9c95d36bcf8565ee3a686341e06ed5259cd67",
+  "aggiornato": "2026-12-18"
+ },
+ "foi_foi_medie_annue_sino_al_2010_base_1995": {
+  "flusso": "144_118_DF_DCSP_FOI2_1",
+  "righe": 30184,
+  "anni": "1996-2010",
+  "sha256": "dfb6b8ef045215103c69fd1edadac3d6fcbe843dc1c96fe6bace7e73fe2f8467",
+  "aggiornato": "2026-12-18"
+ },
+ "foi_foi_mensili_dal_2011_al_2015_base_2010": {
+  "flusso": "169_15_DF_DCSP_FOI1B2010_1",
+  "righe": 189490,
+  "anni": "2011-01-2015-12",
+  "sha256": "a637e3882295ef2ca2410c3051a421a1de4798ae235d6111783fabdd32809009",
+  "aggiornato": "2026-12-18"
+ },
+ "foi_foi_medie_annue_dal_2011_al_2015_base_2010": {
+  "flusso": "169_28_DF_DCSP_FOI2B2010_1",
+  "righe": 9758,
+  "anni": "2011-2015",
+  "sha256": "2059f37bba53322d64b4572a65d56799756c572a13e81bf19c6e35885d17168e",
+  "aggiornato": "2026-12-18"
+ },
+ "foi_foi_pesi_dal_2011_al_2015": {
+  "flusso": "169_30_DF_DCSP_FOI3B2010_1",
+  "righe": 70,
+  "anni": "2011-2015",
+  "sha256": "59aa9e151f5371fb26a93d74529847b57306d5db1011dead7b63003027beb9d5",
+  "aggiornato": "2026-12-18"
+ },
+ "foi_foi_mensili_dal_2016_base_2015": {
+  "flusso": "169_745",
+  "righe": 382074,
+  "anni": "2016-01-2025-12",
+  "sha256": "e3d062a78ffd3a2953875ee0a537c972844f2b1b655b58bae472cef4c1be9484",
+  "aggiornato": "2026-12-18"
+ },
+ "foi_foi_medie_annue_dal_2016_base_2015": {
+  "flusso": "169_746_DF_DCSP_FOI2B2015_1",
+  "righe": 20986,
+  "anni": "2016-2025",
+  "sha256": "eac69d96f44841ab27f1820c982576910ad8a3136320c6579e1e015ac6851c7b",
+  "aggiornato": "2026-12-18"
+ },
+ "foi_foi_pesi_dal_2016": {
+  "flusso": "169_747",
+  "righe": 140,
+  "anni": "2016-2025",
+  "sha256": "ae6c78fe5ba402529ebcac64d2893dfc2610a3ca31636a763f5903d5b74c99e3",
+  "aggiornato": "2026-12-18"
+ },
+ "foi_foi_mensili_dal_2026_base_2025": {
+  "flusso": "169_748",
+  "righe": 54606,
+  "anni": "1996-01-2026-11",
+  "sha256": "6d10242e2fb132c157e59b353e7278fc615eb95f85a4948e8c639b753065f000",
+  "aggiornato": "2026-12-18"
+ },
+ "foi_foi_mensili_dal_2026_base_2025_ecoicop_2": {
+  "flusso": "169_748_DF_DCSP_FOI1B2025_1",
+  "righe": 54606,
+  "anni": "1996-01-2026-11",
+  "sha256": "6d10242e2fb132c157e59b353e7278fc615eb95f85a4948e8c639b753065f000",
+  "aggiornato": "2026-12-18"
+ },
+ "foi_foi_mensili_dal_1996_al_2025_basi_1995_2010_2015_e": {
+  "flusso": "169_748_DF_DCSP_FOI1B2025_2",
+  "righe": 15996,
+  "anni": "1996-01-2025-12",
+  "sha256": "86e4b21535cd05a21859ecb685d76a1acd4e0c6ecaaf8ac12c1528af8464bb48",
+  "aggiornato": "2026-12-18"
+ },
+ "foi_foi_pesi_dal_1996_ecoicop_2": {
+  "flusso": "169_749",
+  "righe": 465,
+  "anni": "1996-2026",
+  "sha256": "8031043667e137de57d0a63b91ce3fd6f8a48eccf5b27e70c9fbbb35f2a1531c",
+  "aggiornato": "2026-12-18"
+ },
+ "foi_foi_medie_annue_dal_2026_base_2025_ecoicop_2": {
+  "flusso": "169_750",
+  "righe": 879,
+  "anni": "1996-2025",
+  "sha256": "507522457788458d98f2db2a7cb7a390f27c6da230cbc4ecc0be19db11ded3aa",
+  "aggiornato": "2026-12-18"
+ },
+ "foi_foi_medie_annue_dal_1996_al_2025_basi_1995_2010_20": {
+  "flusso": "169_750_DF_DCSP_FOI2B2025_1",
+  "righe": 879,
+  "anni": "1996-2025",
+  "sha256": "507522457788458d98f2db2a7cb7a390f27c6da230cbc4ecc0be19db11ded3aa",
   "aggiornato": "2026-12-18"
  }
 }
