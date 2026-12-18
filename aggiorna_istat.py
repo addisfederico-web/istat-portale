@@ -734,6 +734,26 @@ def prezzi_abitazioni(stato: dict) -> None:
         breve = re.sub(r"[^a-z0-9]+", "_", nome.lower()).strip("_")[:50]
         scarica_sdmx(f"ipab_{breve}", fid, stato, a_blocchi=False, frequenza="")
 
+
+def foi(stato: dict) -> None:
+    """Indice dei prezzi al consumo per le famiglie di operai e impiegati (FOI, Istat), mensile:
+    è l'indice usato per l'aggiornamento ISTAT dei canoni d'affitto (di solito il FOI senza tabacchi,
+    al 75% o al 100% della variazione annua). Flussi trovati per nome, perché gli identificativi
+    cambiano tra le basi dell'indice."""
+    flussi = []
+    t = sdmx(f"{SDMX}/dataflow/IT1/all/latest", csv_dati=False) or ""
+    for m in re.finditer(r'<structure:Dataflow [^>]*id="([^"]+)"[^>]*>(.*?)</structure:Dataflow>', t, re.S):
+        nomi = re.findall(r'<common:Name xml:lang="it">([^<]+)', m.group(2))
+        nome = nomi[0] if nomi else ""
+        n = nome.lower()
+        if "operai e impiegati" in n or re.search(r"\bfoi\b", n):
+            flussi.append((m.group(1), nome))
+    print(f"FOI: flussi {flussi}")
+    for fid, nome in flussi:
+        breve = re.sub(r"[^a-z0-9]+", "_", nome.lower()).strip("_")[:50]
+        scarica_sdmx(f"foi_{breve}", fid, stato, a_blocchi=False, frequenza="")
+
+
 def permessi(stato: dict) -> None:
     """Permessi di costruire (Istat): abitazioni e superfici autorizzate per nuovi fabbricati residenziali
     e non residenziali. Tutti i flussi del tema, trovati per nome (gli identificativi cambiano tra edizioni)."""
@@ -864,7 +884,7 @@ def disoccupazione(stato: dict) -> None:
 
 
 PARTI = {"comuni": comuni, "confini": confini, "popolazione": popolazione, "bilancio": bilancio,
-         "abitazioni": abitazioni, "flussi": flussi, "pendolarismo": pendolarismo, "imprese": imprese, "bes": bes, "geografia": geografia, "nidi": nidi, "previsioni": previsioni, "prezzi_abitazioni": prezzi_abitazioni, "turismo": turismo,
+         "abitazioni": abitazioni, "flussi": flussi, "pendolarismo": pendolarismo, "imprese": imprese, "bes": bes, "geografia": geografia, "nidi": nidi, "previsioni": previsioni, "prezzi_abitazioni": prezzi_abitazioni, "foi": foi, "turismo": turismo,
          "permessi": permessi, "disoccupazione": disoccupazione}
 
 
