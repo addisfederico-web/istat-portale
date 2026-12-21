@@ -82,7 +82,10 @@ def sha(b: bytes) -> str:
 
 
 # ---------------------------------------------------------------- comuni
-COMUNI_URL = "https://www.istat.it/storage/codici-unita-amministrative/Elenco-comuni-italiani.csv"
+# Istat aggiorna solo l'xlsx (permalink); il csv allo stesso indirizzo è fermo e non ha
+# le variazioni recenti (per esempio la riforma delle province della Sardegna del 2025).
+COMUNI_URL = "https://www.istat.it/storage/codici-unita-amministrative/Elenco-comuni-italiani.xlsx"
+COMUNI_URL_CSV = "https://www.istat.it/storage/codici-unita-amministrative/Elenco-comuni-italiani.csv"
 NOMI_COLONNE = {
     "codice regione": "codice_regione",
     "codice dell'unità territoriale sovracomunale (valida a fini statistici)": "codice_provincia",
@@ -105,14 +108,40 @@ NOMI_COLONNE = {
 
 def comuni(stato: dict) -> None:
     r = get(COMUNI_URL)
-    if r is None:
-        raise RuntimeError("elenco comuni Istat non disponibile")
-    righe = list(csv.reader(io.StringIO(r.content.decode("cp1252")), delimiter=";"))
+    if r is not None:
+        from openpyxl import load_workbook
+        ws = load_workbook(io.BytesIO(r.content), read_only=True, data_only=True).worksheets[0]
+        righe = []
+        for row in ws.iter_rows(values_only=True):
+            vals = ["" if v is None else (str(int(v)) if isinstance(v, float) and v.is_integer() else str(v)).strip()
+                    for v in row]
+            if any(vals):
+                righe.append(vals)
+        # salta eventuali righe di titolo sopra l'intestazione
+        i = next(n for n, x in enumerate(righe) if any(c.lower().startswith("codice regione") for c in x))
+        righe = righe[i:]
+        ncol = max(n for n, c in enumerate(righe[0]) if c) + 1
+        righe = [x[:ncol] + [""] * (ncol - len(x)) for x in righe]
+    else:
+        print("  xlsx non disponibile, uso il csv (potrebbe non essere aggiornato)")
+        r = get(COMUNI_URL_CSV)
+        if r is None:
+            raise RuntimeError("elenco comuni Istat non disponibile")
+        righe = list(csv.reader(io.StringIO(r.content.decode("cp1252")), delimiter=";"))
     head = []
     for h in righe[0]:
         k = re.sub(r"\s+", " ", h.replace("\n", " ")).strip().lower()
         head.append(NOMI_COLONNE.get(k, re.sub(r"[^a-z0-9]+", "_", k).strip("_")))
+    # nell'xlsx i codici possono essere numeri: rimette gli zeri iniziali
+    zeri = {"codice_regione": 2, "codice_provincia": 3, "codice_provincia_storico": 3,
+            "progressivo_comune": 3, "codice_istat": 6}
+    for x in righe[1:]:
+        for col, w in zeri.items():
+            if col in head and len(x) == len(head) and x[head.index(col)].isdigit():
+                x[head.index(col)] = x[head.index(col)].zfill(w)
     corpo = sorted((x for x in righe[1:] if len(x) == len(head)), key=lambda x: x[head.index("codice_istat")])
+    if len(corpo) < 7000:
+        raise RuntimeError(f"elenco comuni Istat incompleto ({len(corpo)} righe)")
     n = scrivi(DATI / "comuni" / "comuni_italiani.csv", head, corpo)
     stato["comuni"] = {"righe": n, "sha256": sha(r.content), "aggiornato": str(date.today())}
     print(f"comuni: {n}")
